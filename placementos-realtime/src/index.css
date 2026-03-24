@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --sans-font: 'DM Sans', sans-serif;
+  --title-font: 'Space Grotesk', sans-serif;
+  --mono-font: 'JetBrains Mono', monospace;
+  --bg-main: #eef3f9;
+  --bg-surface: #ffffff;
+  --bg-soft: #f6f9fd;
+  --ink-main: #10243d;
+  --ink-muted: #5b6f89;
+  --border-soft: #d4dfed;
+  --brand: #1f6feb;
+  --brand-2: #2fa6ff;
+  --success: #12806a;
+  --danger: #c6464d;
+  --sidebar-a: #112136;
+  --sidebar-b: #172f4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--sans-font);
+  color: var(--ink-main);
+  background: var(--bg-main);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--title-font);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}

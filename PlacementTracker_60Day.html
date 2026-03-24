@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlacementOS — 60 Day Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070b14;
+  --bg2: #0d1220;
+  --bg3: #111827;
+  --bg4: #1a2235;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8edf5;
+  --text2: #8896b0;
+  --text3: #4a5568;
+  --red: #e94560;
+  --amber: #f5a623;
+  --teal: #00d4aa;
+  --purple: #8b5cf6;
+  --blue: #3b82f6;
+  --redbg: rgba(233,69,96,0.1);
+  --amberbg: rgba(245,166,35,0.1);
+  --tealbg: rgba(0,212,170,0.1);
+  --purplebg: rgba(139,92,246,0.1);
+  --bluebg: rgba(59,130,246,0.1);
+  --font: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --r: 12px;
+  --r2: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* LAYOUT */
+.app { display: flex; height: 100vh; overflow: hidden; }
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: transform .3s;
+}
+.main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+/* SIDEBAR */
+.sidebar-logo {
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo-badge {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  background: var(--redbg);
+  border: .5px solid rgba(233,69,96,0.3);
+  padding: 3px 8px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+.logo-title { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+.logo-title span { color: var(--red); }
+.logo-sub { font-size: .72rem; color: var(--text2); margin-top: 2px; }
+
+.sidebar-stats {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.sstat {
+  background: var(--bg3);
+  border-radius: var(--r2);
+  padding: .6rem .75rem;
+  text-align: center;
+}
+.sstat-val { font-family: var(--mono); font-size: 1.1rem; font-weight: 600; color: var(--red); }
+.sstat-lbl { font-size: .6rem; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; margin-top: 1px; }
+
+.sidebar-nav { padding: .75rem .75rem; flex: 1; }
+.nav-label { font-size: .6rem; font-family: var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--text3); padding: .4rem .5rem; margin-bottom: .25rem; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: .55rem .75rem;
+  border-radius: var(--r2);
+  cursor: pointer;
+  font-size: .82rem;
+  color: var(--text2);
+  transition: all .15s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--redbg); color: var(--red); border: .5px solid rgba(233,69,96,0.2); }
+.nav-icon { font-size: 14px; width: 18px; text-align: center; }
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: .58rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--bg4);
+  color: var(--text3);
+}
+
+.phase-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* HEADER */
+.main-header {
+  padding: 1.25rem 2rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg2);
+  flex-wrap: wrap;
+}
+.header-title { font-size: 1.1rem; font-weight: 700; }
+.header-sub { font-size: .75rem; color: var(--text2); margin-top: 2px; }
+.header-right { display: flex; align-items: center; gap: .75rem; }
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--amberbg);
+  border: .5px solid rgba(245,166,35,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: .75rem;
+  color: var(--amber);
+  font-family: var(--mono);
+}
+.date-badge {
+  font-size: .72rem;
+  font-family: var(--mono);
+  color: var(--text3);
+  background: var(--bg3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.live-clock {
+  font-size: .72rem;
+  font-family: var(--mono);
+  color: var(--teal);
+  background: var(--tealbg);
+  border: .5px solid rgba(0,212,170,0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* CONTENT */
+.content { padding: 1.5rem 2rem; flex: 1; }
+
+/* TODAY VIEW */
+.today-hero {
+  background: linear-gradient(135deg, #0d1525 0%, #111827 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.today-hero::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(233,69,96,0.15), transparent 70%);
+  pointer-events: none;
+}
+.today-day-num {
+  font-family: var(--mono);
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: var(--red);
+  line-height: 1;
+  opacity: .15;
+  position: absolute;
+  right: 1.5rem;
+  top: 1rem;
+}
+.today-phase-tag {
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: .75rem;
+  display: inline-block;
+}
+.today-title { font-size: 1.3rem; font-weight: 700; margin-bottom: .35rem; }
+.today-desc { font-size: .8rem; color: var(--text2); line-height: 1.6; max-width: 500px; }
+
+.realtime-panel {
+  margin-top: .9rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: .65rem .75rem;
+}
+.rt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: .5rem;
+}
+.rt-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: .45rem .55rem;
+}
+.rt-label {
+  font-size: .58rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-bottom: 3px;
+}
+.rt-value {
+  font-size: .73rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.progress-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: var(--bg4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 3px;
+  transition: width .5s ease;
+}
+.progress-pct {
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--text2);
+  min-width: 36px;
+}
+
+/* TIMETABLE */
+.section-title {
+  font-size: .7rem;
+  font-family: var(--mono);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: .85rem;
+}
+.timetable { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.5rem; }
+.time-block {
+  display: flex;
+  gap: .85rem;
+  align-items: stretch;
+}
+.time-label {
+  font-family: var(--mono);
+  font-size: .65rem;
+  color: var(--text3);
+  min-width: 75px;
+  padding-top: .75rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+.time-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 20px;
+}
+.time-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--red);
+  background: var(--bg);
+  margin-top: .78rem;
+  flex-shrink: 0;
+  transition: all .2s;
+  z-index:1;
+}
+.time-block.done .time-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.time-line {
+  width: 1px;
+  flex: 1;
+  background: var(--border);
+  margin-top: 2px;
+}
+.time-card {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: .85rem 1rem;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.time-card:hover { border-color: var(--border2); transform: translateX(2px); }
+.time-card.done {
+  border-color: rgba(0,212,170,0.2);
+  background: rgba(0,212,170,0.04);
+}
+.time-block.current .time-card {
+  border-color: rgba(233,69,96,0.45);
+  box-shadow: 0 0 0 1px rgba(233,69,96,0.18), 0 0 22px rgba(233,69,96,0.15);
+}
+.time-block.current .time-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 5px rgba(233,69,96,0.15);
+}
+.time-block.passed .time-card {
+  opacity: .72;
+}
+.time-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.tc-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.tc-title { font-size: .88rem; font-weight: 600; }
+.tc-meta { display: flex; align-items: center; gap: .35rem; }
+.tc-duration {
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--text3);
+  background: var(--bg3);
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.tc-done-badge {
+  font-family: var(--mono);
+  font-size: .6rem;
+  color: var(--teal);
+  background: var(--tealbg);
+  padding: 2px 7px;
+  border-radius: 10px;
+  display: none;
+}
+.time-card.done .tc-done-badge { display: inline; }
+.time-card.done .tc-duration { display: none; }
+.status-pill {
+  font-family: var(--mono);
+  font-size: .55rem;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--bg4);
+  color: var(--text3);
+}
+.status-live {
+  background: var(--redbg);
+  color: var(--red);
+  border: .5px solid rgba(233,69,96,0.3);
+}
+.status-passed {
+  background: var(--tealbg);
+  color: var(--teal);
+  border: .5px solid rgba(0,212,170,0.28);
+}
+.status-upcoming {
+  background: var(--bg4);
+  color: var(--text3);
+}
+.tc-tasks { display: flex; flex-direction: column; gap: 5px; }
+.tc-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: .77rem;
+  color: var(--text2);
+  line-height: 1.4;
+}
+.tc-task-check {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  transition: all .15s;
+  background: transparent;
+  font-size: 9px;
+  color: transparent;
+}
+.tc-task-check.checked {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+.tc-task-text { flex: 1; }
+.tc-task-text.checked-text { text-decoration: line-through; color: var(--text3); }
+
+/* TASKS SECTION */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.task-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem;
+}
+.task-card-title {
+  font-size: .72rem;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.task-count {
+  font-size: .65rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-family: var(--mono);
+}
+
+/* DSA PROBLEMS */
+.problem-list { display: flex; flex-direction: column; gap: 6px; }
+.problem-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: .55rem .65rem;
+  background: var(--bg3);
+  border-radius: var(--r2);
+  border: .5px solid transparent;
+  cursor: pointer;
+  transition: all .15s;
+}
+.problem-item:hover { border-color: var(--border2); }
+.problem-item.solved { background: rgba(0,212,170,0.06); border-color: rgba(0,212,170,0.15); }
+.prob-check {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all .15s;
+  cursor: pointer;
+}
+.problem-item.solved .prob-check { background: var(--teal); border-color: var(--teal); color: white; }
+.prob-name { font-size: .78rem; flex: 1; }
+.problem-item.solved .prob-name { text-decoration: line-through; color: var(--text3); }
+.prob-diff {
+  font-size: .6rem;
+  font-family: var(--mono);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.diff-e { background: rgba(0,212,170,0.1); color: var(--teal); }
+.diff-m { background: rgba(245,166,35,0.1); color: var(--amber); }
+.diff-h { background: rgba(233,69,96,0.1); color: var(--red); }
+.prob-type {
+  font-size: .6rem;
+  font-family: var(--mono);
+  color: var(--text3);
+  background: var(--bg4);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+/* 60-DAY GRID */
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin-bottom: 1.5rem;
+}
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: .5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: .62rem;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all .15s;
+  background: var(--bg2);
+  position: relative;
+}
+.day-cell:hover { border-color: var(--border2); color: var(--text); }
+.day-cell.current {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--redbg);
+  font-weight: 600;
+}
+.day-cell.completed { background: rgba(0,212,170,0.12); border-color: rgba(0,212,170,0.3); }
+.day-cell.completed::after {
+  content: '✓';
+  font-size: 8px;
+  color: var(--teal);
+  position: absolute;
+  top: 1px; right: 3px;
+}
+.day-cell.partial { background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.2); }
+.day-cell.future { opacity: .4; cursor: default; }
+.phase-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .4rem; }
+.phase-label {
+  font-size: .62rem;
+  font-family: var(--mono);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* NOTES */
+.notes-area {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: .75rem;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: .8rem;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  transition: border-color .15s;
+}
+.notes-area:focus { border-color: var(--border2); }
+.notes-area::placeholder { color: var(--text3); }
+
+/* MISTAKE NOTEBOOK */
+.mistake-form {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: .75rem;
+}
+.mistake-input {
+  flex: 1;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: .5rem .75rem;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: .78rem;
+  outline: none;
+}
+.mistake-input:focus { border-color: var(--border2); }
+.mistake-input::placeholder { color: var(--text3); }
+.btn {
+  padding: .5rem 1rem;
+  border-radius: var(--r2);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: .78rem;
+  font-weight: 600;
+  transition: all .15s;
+}
+.btn-red { background: var(--redbg); color: var(--red); border: .5px solid rgba(233,69,96,0.3); }
+.btn-red:hover { background: rgba(233,69,96,0.2); }
+.btn-teal { background: var(--tealbg); color: var(--teal); border: .5px solid rgba(0,212,170,0.3); }
+.btn-teal:hover { background: rgba(0,212,170,0.2); }
+.mistake-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+.mistake-item {
+  background: var(--bg3);
+  border-radius: var(--r2);
+  padding: .6rem .75rem;
+  font-size: .76rem;
+  color: var(--text2);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .5rem;
+  border: .5px solid var(--border);
+}
+.mistake-del {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: .8rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+.mistake-del:hover { color: var(--red); }
+
+/* VIEWS */
+.view { display: none; }
+.view.active { display: block; }
+
+/* OVERVIEW CARDS */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .85rem;
+  margin-bottom: 1.5rem;
+}
+.ov-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1rem;
+}
+.ov-val { font-family: var(--mono); font-size: 1.6rem; font-weight: 600; }
+.ov-lbl { font-size: .72rem; color: var(--text2); margin-top: 4px; }
+.ov-sub { font-size: .68rem; color: var(--text3); margin-top: 2px; }
+
+/* MOBILE TOGGLE */
+.sidebar-toggle {
+  display: none;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--r2);
+  padding: .4rem .7rem;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+/* COLOR ACCENTS per phase */
+.ph1-accent::before { background: var(--red); }
+.ph1-accent .time-dot { border-color: var(--red); }
+.ph1-accent.done .time-dot { background: var(--teal); border-color: var(--teal); }
+.ph2-accent::before { background: var(--amber); }
+.ph3-accent::before { background: var(--teal); }
+.ph4-accent::before { background: var(--purple); }
+
+.tag-ph1 { background: var(--redbg); color: var(--red); border: .5px solid rgba(233,69,96,0.3); }
+.tag-ph2 { background: var(--amberbg); color: var(--amber); border: .5px solid rgba(245,166,35,0.3); }
+.tag-ph3 { background: var(--tealbg); color: var(--teal); border: .5px solid rgba(0,212,170,0.3); }
+.tag-ph4 { background: var(--purplebg); color: var(--purple); border: .5px solid rgba(139,92,246,0.3); }
+
+/* empty state */
+.empty-msg { font-size: .75rem; color: var(--text3); text-align: center; padding: 1rem; font-style: italic; }
+
+@media (max-width: 768px) {
+  .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 100; transition: left .3s; }
+  .sidebar.open { left: 0; }
+  .sidebar-toggle { display: block; }
+  .content { padding: 1rem; }
+  .main-header { padding: 1rem; }
+  .day-grid { grid-template-columns: repeat(6,1fr); }
+}
+.hamburger-overlay {
+  display: none;
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99;
+}
+.hamburger-overlay.show { display: block; }
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.content > * { animation: fadeIn .25s ease both; }
+
+.ring-wrap { position: relative; width: 60px; height: 60px; flex-shrink: 0; }
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: .65rem; color: var(--text2); font-weight: 500; }
+
+.complete-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: .6rem 1.25rem;
+  background: var(--tealbg);
+  border: .5px solid rgba(0,212,170,0.3);
+  border-radius: 20px;
+  color: var(--teal);
+  font-family: var(--font);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  margin-top: 1rem;
+}
+.complete-btn:hover { background: rgba(0,212,170,0.2); }
+.complete-btn.day-done { background: rgba(0,212,170,0.15); }
+
+.tooltip-row { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.tip-pill {
+  font-size: .68rem;
+  font-family: var(--mono);
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--bg4);
+  color: var(--text3);
+}
+.tip-pill.highlight { background: var(--redbg); color: var(--red); }
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .85rem;
+  align-items: center;
+}
+.focus-time {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  color: var(--teal);
+}
+.focus-sub {
+  font-size: .72rem;
+  color: var(--text2);
+  margin-top: 2px;
+}
+.focus-controls {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.focus-select {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--r2);
+  padding: .42rem .5rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+}
+
+.iron-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: .6rem;
+  margin-bottom: 1.5rem;
+}
+.iron-rule {
+  background: var(--bg2);
+  border-left: 2px solid var(--red);
+  border-radius: 0 var(--r2) var(--r2) 0;
+  padding: .7rem .85rem;
+  border-top: .5px solid var(--border);
+  border-right: .5px solid var(--border);
+  border-bottom: .5px solid var(--border);
+}
+.ir-title { font-size: .8rem; font-weight: 600; margin-bottom: .2rem; }
+.ir-desc { font-size: .71rem; color: var(--text2); line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<div class="hamburger-overlay" id="overlay"></div>
+
+<div class="app">
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">placement mode</div>
+    <div class="logo-title">Placement<span>OS</span></div>
+    <div class="logo-sub">60-Day Battle Tracker</div>
+  </div>
+  <div class="sidebar-stats">
+    <div class="sstat">
+      <div class="sstat-val" id="sb-day">1</div>
+      <div class="sstat-lbl">Current Day</div>
+    </div>
+    <div class="sstat">
+      <div class="sstat-val" id="sb-streak">0</div>
+      <div class="sstat-lbl">Streak</div>
+    </div>
+    <div class="sstat">
+      <div class="sstat-val" id="sb-solved">0</div>
+      <div class="sstat-lbl">Solved</div>
+    </div>
+    <div class="sstat">
+      <div class="sstat-val" id="sb-done-pct">0%</div>
+      <div class="sstat-lbl">Complete</div>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-label">Navigation</div>
+    <div class="nav-item active" data-view="today" onclick="switchView('today')">
+      <span class="nav-icon">◉</span> Today's Plan
+    </div>
+    <div class="nav-item" data-view="tracker" onclick="switchView('tracker')">
+      <span class="nav-icon">◫</span> 60-Day Grid
+      <span class="nav-badge" id="nb-done">0/60</span>
+    </div>
+    <div class="nav-item" data-view="problems" onclick="switchView('problems')">
+      <span class="nav-icon">◈</span> Problem Bank
+      <span class="nav-badge" id="nb-prob">0</span>
+    </div>
+    <div class="nav-item" data-view="mistakes" onclick="switchView('mistakes')">
+      <span class="nav-icon">◧</span> Mistake Notebook
+      <span class="nav-badge" id="nb-mistakes">0</span>
+    </div>
+    <div class="nav-item" data-view="overview" onclick="switchView('overview')">
+      <span class="nav-icon">◎</span> Overview
+    </div>
+    <div class="nav-label" style="margin-top:.75rem">Phases</div>
+    <div class="nav-item" onclick="switchView('today');jumpToPhase(1)">
+      <span class="phase-dot" style="background:var(--red)"></span> Phase 1 · DSA Core
+      <span class="nav-badge">D1–17</span>
+    </div>
+    <div class="nav-item" onclick="switchView('today');jumpToPhase(2)">
+      <span class="phase-dot" style="background:var(--amber)"></span> Phase 2 · Advanced
+      <span class="nav-badge">D18–35</span>
+    </div>
+    <div class="nav-item" onclick="switchView('today');jumpToPhase(3)">
+      <span class="phase-dot" style="background:var(--teal)"></span> Phase 3 · Design + Build
+      <span class="nav-badge">D36–48</span>
+    </div>
+    <div class="nav-item" onclick="switchView('today');jumpToPhase(4)">
+      <span class="phase-dot" style="background:var(--purple)"></span> Phase 4 · Mock + Apply
+      <span class="nav-badge">D49–60</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="main-header">
+    <div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰ Menu</button>
+    </div>
+    <div>
+      <div class="header-title" id="hdr-title">Today's Schedule</div>
+      <div class="header-sub" id="hdr-sub">Full-day placement preparation</div>
+    </div>
+    <div class="header-right">
+      <div class="streak-badge">🔥 <span id="streak-num">0</span> day streak</div>
+      <div class="date-badge" id="date-badge">—</div>
+      <div class="live-clock" id="live-clock">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- TODAY VIEW -->
+  <div class="view active content" id="view-today">
+    <div class="today-hero">
+      <div class="today-day-num" id="hero-daynum">01</div>
+      <div class="today-phase-tag" id="hero-phase-tag">Phase 1</div>
+      <div class="today-title" id="hero-title">Loading...</div>
+      <div class="today-desc" id="hero-desc">Loading day plan...</div>
+
+      <div class="realtime-panel">
+        <div class="rt-grid">
+          <div class="rt-item">
+            <div class="rt-label">Now</div>
+            <div class="rt-value" id="rt-now-block">Loading current block...</div>
+          </div>
+          <div class="rt-item">
+            <div class="rt-label">Time Left</div>
+            <div class="rt-value" id="rt-now-left">--</div>
+          </div>
+          <div class="rt-item">
+            <div class="rt-label">Next Block</div>
+            <div class="rt-value" id="rt-next-block">--</div>
+          </div>
+          <div class="rt-item">
+            <div class="rt-label">Study Window</div>
+            <div class="rt-value" id="rt-day-window">06:00 AM - 10:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="day-prog-bar" style="width:0%"></div>
+        </div>
+        <div class="progress-pct" id="day-prog-pct">0%</div>
+        <div class="ring-wrap">
+          <svg width="60" height="60">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#e94560" stroke-width="4" stroke-linecap="round"
+              stroke-dasharray="150.8" stroke-dashoffset="150.8" id="ring-circle" style="transition:stroke-dashoffset .5s ease"/>
+          </svg>
+          <div class="ring-center" id="ring-text">0%</div>
+        </div>
+      </div>
+      <button class="complete-btn" id="complete-day-btn" onclick="toggleDayComplete()">
+        <span>✓</span> Mark Day Complete
+      </button>
+    </div>
+
+    <div class="section-title">Full Day Timetable</div>
+    <div class="timetable" id="timetable"></div>
+
+    <div class="section-title" style="margin-top:1rem">Today's Problems</div>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <div class="task-card-title">
+          <span style="color:var(--red)">▸ DSA Problems</span>
+          <span class="task-count" style="background:var(--redbg);color:var(--red)" id="dsa-count">0/3</span>
+        </div>
+        <div class="problem-list" id="today-problems"></div>
+      </div>
+      <div class="task-card">
+        <div class="task-card-title">
+          <span style="color:var(--teal)">▸ Python Warmup</span>
+          <span class="task-count" style="background:var(--tealbg);color:var(--teal)" id="py-count">0/3</span>
+        </div>
+        <div class="problem-list" id="today-python"></div>
+      </div>
+    </div>
+
+    <div class="section-title">Day Notes & Reflection</div>
+    <div class="task-card" style="margin-bottom:1rem">
+      <textarea class="notes-area" id="day-notes" placeholder="What did you learn today? Where did you get stuck? Write it down..."></textarea>
+    </div>
+
+    <div class="section-title">Realtime Focus Sprint</div>
+    <div class="task-card" style="margin-bottom:1rem">
+      <div class="focus-grid">
+        <div>
+          <div class="focus-time" id="focus-time">25:00</div>
+          <div class="focus-sub" id="focus-sub">Ready for your next deep-work sprint</div>
+        </div>
+        <div class="focus-controls">
+          <select class="focus-select" id="focus-minutes">
+            <option value="25" selected>25 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+          <button class="btn btn-teal" id="focus-start-btn" onclick="toggleFocusTimer()">Start</button>
+          <button class="btn btn-red" onclick="resetFocusTimer()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tooltip-row">
+      <div class="tip-pill highlight">25-min struggle rule</div>
+      <div class="tip-pill">Re-solve yesterday's problems first</div>
+      <div class="tip-pill">Name the pattern after solving</div>
+      <div class="tip-pill">Explain out loud = true mastery</div>
+    </div>
+  </div>
+
+  <!-- TRACKER VIEW -->
+  <div class="view content" id="view-tracker">
+    <div class="section-title">60-day progress grid</div>
+    <div style="margin-bottom:.75rem">
+      <div class="phase-row">
+        <span class="phase-label tag-ph1">Phase 1</span><span style="font-size:.72rem;color:var(--text2)">Days 1–17 · DSA Foundation</span>
+      </div>
+      <div class="phase-row">
+        <span class="phase-label tag-ph2">Phase 2</span><span style="font-size:.72rem;color:var(--text2)">Days 18–35 · Advanced DSA + SQL + CS</span>
+      </div>
+      <div class="phase-row">
+        <span class="phase-label tag-ph3">Phase 3</span><span style="font-size:.72rem;color:var(--text2)">Days 36–48 · System Design + Project</span>
+      </div>
+      <div class="phase-row">
+        <span class="phase-label tag-ph4">Phase 4</span><span style="font-size:.72rem;color:var(--text2)">Days 49–60 · Mock Interviews + Apply</span>
+      </div>
+    </div>
+    <div class="day-grid" id="day-grid"></div>
+    <div class="section-title" style="margin-top:1.25rem">Weekly Summary</div>
+    <div class="overview-grid" id="weekly-summary"></div>
+  </div>
+
+  <!-- PROBLEMS VIEW -->
+  <div class="view content" id="view-problems">
+    <div class="section-title">complete problem bank</div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem" id="prob-filters">
+      <button class="btn btn-red" onclick="filterProblems('all', this)">All</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('python', this)">Python Basics</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('array', this)">Arrays</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('string', this)">Strings</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('linked', this)">Linked List</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('tree', this)">Trees</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('dp', this)">DP</button>
+      <button class="btn btn-red" style="opacity:.5" onclick="filterProblems('stack', this)">Stack</button>
+    </div>
+    <div class="problem-list" id="all-problems"></div>
+  </div>
+
+  <!-- MISTAKES VIEW -->
+  <div class="view content" id="view-mistakes">
+    <div class="section-title">mistake notebook</div>
+    <div class="task-card" style="margin-bottom:1rem">
+      <div style="font-size:.75rem;color:var(--text2);margin-bottom:.75rem;line-height:1.5">Log every problem you got wrong or struggled with. Before every interview — review this only. This is your secret weapon.</div>
+      <div class="mistake-form">
+        <input class="mistake-input" id="mistake-prob" placeholder="Problem name...">
+        <input class="mistake-input" id="mistake-note" placeholder="What went wrong / correct approach...">
+        <button class="btn btn-red" onclick="addMistake()">+ Add</button>
+      </div>
+      <div class="mistake-list" id="mistake-list"></div>
+    </div>
+    <div class="section-title">patterns i need to revise</div>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <div class="task-card-title" style="color:var(--text2)">Pattern Checklist</div>
+        <div class="problem-list" id="pattern-checklist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW VIEW -->
+  <div class="view content" id="view-overview">
+    <div class="section-title">your stats</div>
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="ov-val" style="color:var(--red)" id="ov-day">1</div>
+        <div class="ov-lbl">Current Day</div>
+        <div class="ov-sub" id="ov-remaining">59 days remaining</div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-val" style="color:var(--amber)" id="ov-streak">0</div>
+        <div class="ov-lbl">Day Streak</div>
+        <div class="ov-sub">Keep it alive!</div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-val" style="color:var(--teal)" id="ov-solved">0</div>
+        <div class="ov-lbl">Problems Solved</div>
+        <div class="ov-sub">Target: 150+</div>
+      </div>
+      <div class="ov-card">
+        <div class="ov-val" style="color:var(--purple)" id="ov-mistakes">0</div>
+        <div class="ov-lbl">Mistakes Logged</div>
+        <div class="ov-sub">Review before interviews</div>
+      </div>
+    </div>
+    <div class="section-title">iron rules</div>
+    <div class="iron-rules">
+      <div class="iron-rule">
+        <div class="ir-title">One language. Python. Final.</div>
+        <div class="ir-desc">Your Python + AI stack is your edge. No Java detour.</div>
+      </div>
+      <div class="iron-rule">
+        <div class="ir-title">25-minute struggle rule</div>
+        <div class="ir-desc">No hints before 25 min. Struggle IS the training.</div>
+      </div>
+      <div class="iron-rule">
+        <div class="ir-title">Re-solve 3× = owned</div>
+        <div class="ir-desc">Solved once = nothing. 3× across 3 days = interview-ready.</div>
+      </div>
+      <div class="iron-rule">
+        <div class="ir-title">Zero tutorial hell</div>
+        <div class="ir-desc">No new course until current phase is complete.</div>
+      </div>
+      <div class="iron-rule">
+        <div class="ir-title">Explain out loud daily</div>
+        <div class="ir-desc">If you can't explain it simply, you don't know it.</div>
+      </div>
+      <div class="iron-rule">
+        <div class="ir-title">Saturday = re-solve only</div>
+        <div class="ir-desc">Re-solve entire week's problems. Zero new content.</div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top:1rem">target companies</div>
+    <div class="overview-grid">
+      <div class="ov-card" style="border-color:rgba(233,69,96,0.2)">
+        <div class="ov-val" style="color:var(--red);font-size:1rem">20–35 LPA</div>
+        <div class="ov-lbl">Product Companies (SDE-1)</div>
+        <div class="ov-sub">Atlassian, Flipkart, Walmart</div>
+      </div>
+      <div class="ov-card" style="border-color:rgba(245,166,35,0.2)">
+        <div class="ov-val" style="color:var(--amber);font-size:1rem">18–30 LPA</div>
+        <div class="ov-lbl">AI/ML Startups</div>
+        <div class="ov-sub">AI Engineer / Python Dev</div>
+      </div>
+      <div class="ov-card" style="border-color:rgba(0,212,170,0.2)">
+        <div class="ov-val" style="color:var(--teal);font-size:1rem">20–28 LPA</div>
+        <div class="ov-lbl">Data Engineering</div>
+        <div class="ov-sub">Backend + Data roles</div>
+      </div>
+      <div class="ov-card" style="border-color:rgba(139,92,246,0.2)">
+        <div class="ov-val" style="color:var(--purple);font-size:1rem">30–50 LPA</div>
+        <div class="ov-lbl">Big Tech</div>
+        <div class="ov-sub">Google, Amazon, Microsoft</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem">
+      <button class="btn btn-red" onclick="if(confirm('Reset ALL progress? This cannot be undone.')) resetAll()">⚠ Reset All Progress</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+// ============================
+// DATA — 60 Day Plan
+// ============================
+const PHASE_INFO = {
+  1: { name: 'Phase 1 · DSA Foundation', tag: 'tag-ph1', color: '#e94560', days: [1,17] },
+  2: { name: 'Phase 2 · Advanced DSA + SQL', tag: 'tag-ph2', color: '#f5a623', days: [18,35] },
+  3: { name: 'Phase 3 · System Design + Project', tag: 'tag-ph3', color: '#00d4aa', days: [36,48] },
+  4: { name: 'Phase 4 · Mock + Apply', tag: 'tag-ph4', color: '#8b5cf6', days: [49,60] },
+};
+
+function getPhase(day) {
+  if (day <= 17) return 1;
+  if (day <= 35) return 2;
+  if (day <= 48) return 3;
+  return 4;
+}
+
+// Full day schedule (same each day, tasks vary)
+const TIMETABLE_TEMPLATE = [
+  { time: '6:00 – 6:30 AM', title: 'Morning Warmup', duration: '30 min', phase: 1,
+    tasks: ['Revise yesterday\'s notes (10 min)', 'Re-code 1 problem from yesterday from memory', 'No peeking — pure recall'] },
+  { time: '6:30 – 8:00 AM', title: 'DSA Block 1 — New Problem', duration: '90 min', phase: 1,
+    tasks: ['Pick 1 new problem from today\'s list', '25 min: struggle alone, no hints', '10 min: take hint if stuck, then solve', 'Write code, test with examples', 'Re-code from scratch after solving'] },
+  { time: '8:00 – 9:00 AM', title: 'Python / Concept Revision', duration: '60 min', phase: 2,
+    tasks: ['Revise today\'s Python topic (lists, dicts, OOP etc.)', 'Solve 1-2 Python warmup questions from today\'s list', 'Focus on writing clean, pythonic code'] },
+  { time: '9:00 – 10:00 AM', title: 'Breakfast + Break', duration: '60 min', phase: 0,
+    tasks: ['Eat properly — your brain needs fuel', 'Short walk if possible', 'No screens — let your brain consolidate'] },
+  { time: '10:00 AM – 12:00 PM', title: 'DSA Block 2 — 2 Problems', duration: '2 hrs', phase: 1,
+    tasks: ['Solve 2 problems from today\'s list (medium difficulty)', '25 min per problem before hints', 'After solving: write the pattern name in your notes', 'For each problem: what would brute force look like? What is optimal?'] },
+  { time: '12:00 – 1:00 PM', title: 'Lunch + Rest', duration: '60 min', phase: 0,
+    tasks: ['Full lunch break', 'Light walk, no studying', 'Optional: quick review of morning notes (5 min max)'] },
+  { time: '1:00 – 2:30 PM', title: 'Re-Solve Block', duration: '90 min', phase: 1,
+    tasks: ['Pull up problems from 2 days ago', 'Re-solve without seeing original solution', 'If you fail: flag as "needs 3rd solve"', 'After each: can you explain it out loud in 30 seconds?'] },
+  { time: '2:30 – 3:00 PM', title: 'SQL / CS Fundamentals (Phase 2+)', duration: '30 min', phase: 2,
+    tasks: ['Phase 1: skip or do extra DSA', 'Phase 2: 1 SQL problem from LeetCode SQL 50', 'Phase 2: 15 min OS/DBMS/CN theory revision', 'Phase 3+: system design reading'] },
+  { time: '3:00 – 4:00 PM', title: 'Short Break + Optional Walk', duration: '60 min', phase: 0,
+    tasks: ['Rest your eyes — you\'ve been coding for 6+ hours', 'Walk outside if possible', 'Think about today\'s problems passively — solutions often come now'] },
+  { time: '4:00 – 6:00 PM', title: 'Project / System Design Block', duration: '2 hrs', phase: 3,
+    tasks: ['Phase 1–2: watch 1 ByteByteGo YouTube video + take notes', 'Phase 3: code your FastAPI project (targeted feature)', 'Phase 4: 1 system design mock (explain out loud, record if possible)', 'Write down key learnings from today\'s session'] },
+  { time: '6:00 – 7:00 PM', title: 'Dinner + Full Break', duration: '60 min', phase: 0,
+    tasks: ['Proper dinner break', 'Completely disconnect from studying', 'Talk to family / friends'] },
+  { time: '7:00 – 8:30 PM', title: 'Mock Interview Practice', duration: '90 min', phase: 4,
+    tasks: ['Phase 1–2: timed solve — 2 problems in 45 min (simulate interview)', 'Phase 3: explain one project feature as if in an interview', 'Phase 4: full Pramp/Interviewing.io mock session', 'Review: what would you do differently?'] },
+  { time: '8:30 – 9:00 PM', title: 'Mistake Notebook + Notes', duration: '30 min', phase: 1,
+    tasks: ['Log every problem you got wrong today', 'Write the correct pattern/approach in your own words', 'Update tomorrow\'s re-solve queue', 'Rate today 1–5 and write one key insight'] },
+  { time: '9:00 PM', title: 'Sleep by 10 PM', duration: 'Wind down', phase: 0,
+    tasks: ['Sleep is when your brain consolidates what you learned', 'Target 7–8 hours — non-negotiable', 'No screens after 9:30 PM'] },
+];
+
+const BLOCK_WINDOWS = [
+  { start: 360, end: 390 },   // 06:00-06:30
+  { start: 390, end: 480 },   // 06:30-08:00
+  { start: 480, end: 540 },   // 08:00-09:00
+  { start: 540, end: 600 },   // 09:00-10:00
+  { start: 600, end: 720 },   // 10:00-12:00
+  { start: 720, end: 780 },   // 12:00-13:00
+  { start: 780, end: 870 },   // 13:00-14:30
+  { start: 870, end: 900 },   // 14:30-15:00
+  { start: 900, end: 960 },   // 15:00-16:00
+  { start: 960, end: 1080 },  // 16:00-18:00
+  { start: 1080, end: 1140 }, // 18:00-19:00
+  { start: 1140, end: 1230 }, // 19:00-20:30
+  { start: 1230, end: 1260 }, // 20:30-21:00
+  { start: 1260, end: 1320 }, // 21:00-22:00
+];
+
+function defaultFocusState() {
+  return {
+    running: false,
+    secondsLeft: 25 * 60,
+    durationSeconds: 25 * 60,
+    lastTickAt: null,
+  };
+}
+
+// DSA Problem Bank
+const ALL_PROBLEMS = [
+  // Python Basics
+  { id:'py1', name:'Swap two variables without temp', diff:'E', type:'python', phase:1 },
+  { id:'py2', name:'Reverse a string without slicing', diff:'E', type:'python', phase:1 },
+  { id:'py3', name:'Count vowels in a string', diff:'E', type:'python', phase:1 },
+  { id:'py4', name:'List comprehension — squares of evens', diff:'E', type:'python', phase:1 },
+  { id:'py5', name:'Dictionary: word frequency counter', diff:'E', type:'python', phase:1 },
+  { id:'py6', name:'Sort list of tuples by second element', diff:'E', type:'python', phase:1 },
+  { id:'py7', name:'Flatten a nested list', diff:'M', type:'python', phase:1 },
+  { id:'py8', name:'Fibonacci using generator', diff:'M', type:'python', phase:1 },
+  { id:'py9', name:'Class: Stack implementation', diff:'M', type:'python', phase:1 },
+  { id:'py10', name:'Decorator: timer function', diff:'M', type:'python', phase:1 },
+  { id:'py11', name:'Lambda + map + filter pipeline', diff:'E', type:'python', phase:1 },
+  { id:'py12', name:'Context manager: file handler', diff:'M', type:'python', phase:2 },
+  // Arrays
+  { id:'a1', name:'Two Sum', diff:'E', type:'array', phase:1 },
+  { id:'a2', name:'Contains Duplicate', diff:'E', type:'array', phase:1 },
+  { id:'a3', name:'Best Time to Buy and Sell Stock', diff:'E', type:'array', phase:1 },
+  { id:'a4', name:'Product of Array Except Self', diff:'M', type:'array', phase:1 },
+  { id:'a5', name:'Maximum Subarray (Kadane\'s)', diff:'M', type:'array', phase:1 },
+  { id:'a6', name:'Maximum Product Subarray', diff:'M', type:'array', phase:1 },
+  { id:'a7', name:'Find Min in Rotated Sorted Array', diff:'M', type:'array', phase:1 },
+  { id:'a8', name:'Search in Rotated Sorted Array', diff:'M', type:'array', phase:1 },
+  { id:'a9', name:'3Sum', diff:'M', type:'array', phase:1 },
+  { id:'a10', name:'Container With Most Water', diff:'M', type:'array', phase:1 },
+  // Strings
+  { id:'s1', name:'Valid Anagram', diff:'E', type:'string', phase:1 },
+  { id:'s2', name:'Valid Palindrome', diff:'E', type:'string', phase:1 },
+  { id:'s3', name:'Longest Substring Without Repeating Characters', diff:'M', type:'string', phase:1 },
+  { id:'s4', name:'Longest Repeating Character Replacement', diff:'M', type:'string', phase:1 },
+  { id:'s5', name:'Minimum Window Substring', diff:'H', type:'string', phase:2 },
+  { id:'s6', name:'Group Anagrams', diff:'M', type:'string', phase:1 },
+  { id:'s7', name:'Encode and Decode Strings', diff:'M', type:'string', phase:2 },
+  { id:'s8', name:'Valid Parentheses', diff:'E', type:'stack', phase:1 },
+  // Linked List
+  { id:'l1', name:'Reverse Linked List', diff:'E', type:'linked', phase:1 },
+  { id:'l2', name:'Detect Cycle in Linked List', diff:'E', type:'linked', phase:1 },
+  { id:'l3', name:'Merge Two Sorted Lists', diff:'E', type:'linked', phase:1 },
+  { id:'l4', name:'Remove Nth Node From End', diff:'M', type:'linked', phase:1 },
+  { id:'l5', name:'Reorder List', diff:'M', type:'linked', phase:1 },
+  { id:'l6', name:'Find Middle of Linked List', diff:'E', type:'linked', phase:1 },
+  // Stack
+  { id:'st1', name:'Min Stack', diff:'M', type:'stack', phase:1 },
+  { id:'st2', name:'Daily Temperatures', diff:'M', type:'stack', phase:1 },
+  { id:'st3', name:'Car Fleet', diff:'M', type:'stack', phase:2 },
+  { id:'st4', name:'Largest Rectangle in Histogram', diff:'H', type:'stack', phase:2 },
+  // Trees
+  { id:'t1', name:'Invert Binary Tree', diff:'E', type:'tree', phase:2 },
+  { id:'t2', name:'Maximum Depth of Binary Tree', diff:'E', type:'tree', phase:2 },
+  { id:'t3', name:'Same Tree', diff:'E', type:'tree', phase:2 },
+  { id:'t4', name:'Subtree of Another Tree', diff:'E', type:'tree', phase:2 },
+  { id:'t5', name:'Lowest Common Ancestor of BST', diff:'M', type:'tree', phase:2 },
+  { id:'t6', name:'Level Order Traversal', diff:'M', type:'tree', phase:2 },
+  { id:'t7', name:'Validate BST', diff:'M', type:'tree', phase:2 },
+  { id:'t8', name:'Kth Smallest in BST', diff:'M', type:'tree', phase:2 },
+  { id:'t9', name:'Diameter of Binary Tree', diff:'E', type:'tree', phase:2 },
+  { id:'t10', name:'Binary Tree Right Side View', diff:'M', type:'tree', phase:2 },
+  // DP
+  { id:'dp1', name:'Climbing Stairs', diff:'E', type:'dp', phase:2 },
+  { id:'dp2', name:'House Robber', diff:'M', type:'dp', phase:2 },
+  { id:'dp3', name:'House Robber II', diff:'M', type:'dp', phase:2 },
+  { id:'dp4', name:'Longest Palindromic Substring', diff:'M', type:'dp', phase:2 },
+  { id:'dp5', name:'Coin Change', diff:'M', type:'dp', phase:2 },
+  { id:'dp6', name:'Maximum Product Subarray', diff:'M', type:'dp', phase:2 },
+  { id:'dp7', name:'Word Break', diff:'M', type:'dp', phase:2 },
+  { id:'dp8', name:'Longest Increasing Subsequence', diff:'M', type:'dp', phase:3 },
+  { id:'dp9', name:'Unique Paths', diff:'M', type:'dp', phase:2 },
+  { id:'dp10', name:'Jump Game', diff:'M', type:'dp', phase:2 },
+  { id:'dp11', name:'Longest Common Subsequence', diff:'M', type:'dp', phase:2 },
+  { id:'dp12', name:'Edit Distance', diff:'H', type:'dp', phase:3 },
+];
+
+// Per-day problem assignments
+const DAY_PROBLEMS = {
+  1: { dsa: ['a1','a2','a3'], python: ['py1','py2','py3'] },
+  2: { dsa: ['a4','a5'], python: ['py4','py5'], resolveDays: [1] },
+  3: { dsa: ['s1','s2'], python: ['py6','py7'], resolveDays: [1] },
+  4: { dsa: ['s3','a9'], python: ['py8','py9'], resolveDays: [2] },
+  5: { dsa: ['a10','a6'], python: ['py10','py11'], resolveDays: [2,3] },
+  6: { dsa: ['l1','l2'], python: ['py1','py4'], resolveDays: [3] },
+  7: { dsa: ['l3','l4'], python: ['py2','py5'], resolveDays: [4,5], note:'Saturday: re-solve all Week 1 DSA problems cold' },
+  8: { dsa: ['l5','l6'], python: ['py9','py3'], resolveDays: [5] },
+  9: { dsa: ['st1','st2'], python: ['py12','py6'], resolveDays: [6] },
+  10: { dsa: ['s4','s6'], python: ['py7','py8'], resolveDays: [7] },
+  11: { dsa: ['a7','a8'], python: ['py10','py11'], resolveDays: [8] },
+  12: { dsa: ['st4','s8'], python: ['py9','py12'], resolveDays: [9] },
+  13: { dsa: ['a1','a4','s1'], python: ['py1','py2'], resolveDays: [10,11], note:'Mid-phase mock: 4 problems timed 90min' },
+  14: { dsa: ['l1','l3','st1'], python: ['py5','py9'], resolveDays: [12], note:'Saturday: re-solve all Week 2' },
+  15: { dsa: ['a9','s3'], python: ['py3','py6'], resolveDays: [13] },
+  16: { dsa: ['s5','st3'], python: ['py10','py11'], resolveDays: [14] },
+  17: { dsa: ['a1','a3','s2','l2'], python: ['py8','py12'], resolveDays: [15,16], note:'Phase 1 done! Timed mock: 4 problems 90min' },
+  18: { dsa: ['t1','t2','t3'], python: ['py4','py7'], resolveDays: [16] },
+  19: { dsa: ['t4','t9'], python: ['py9','py12'], resolveDays: [17] },
+  20: { dsa: ['t5','t7'], python: ['py1','py3'], resolveDays: [18] },
+  21: { dsa: ['t6','t10'], python: ['py10','py11'], resolveDays: [19], note:'Saturday: re-solve Phase 1 starred problems' },
+  22: { dsa: ['t8','t1','t2'], python: ['py2','py5'], resolveDays: [20] },
+  23: { dsa: ['dp1','dp2'], python: ['py8','py9'], resolveDays: [21] },
+  24: { dsa: ['dp3','dp4'], python: ['py6','py12'], resolveDays: [22] },
+  25: { dsa: ['dp5','dp9'], python: ['py7','py11'], resolveDays: [23], note:'Coin Change + Unique Paths — classic DP' },
+  26: { dsa: ['dp6','dp7'], python: ['py4','py10'], resolveDays: [24] },
+  27: { dsa: ['dp10','dp11'], python: ['py1','py3'], resolveDays: [25] },
+  28: { dsa: ['dp1','dp5','dp9'], python: ['py8','py9'], resolveDays: [26], note:'Saturday: DP re-solve day' },
+  29: { dsa: ['dp2','dp3','dp7'], python: ['py7','py12'], resolveDays: [27] },
+  30: { dsa: ['dp4','dp6'], python: ['py2','py6'], resolveDays: [28] },
+  31: { dsa: ['dp11','dp12'], python: ['py10','py11'], resolveDays: [29] },
+  32: { dsa: ['t5','t7','dp1'], python: ['py4','py9'], resolveDays: [30], note:'SQL Day: 5 LeetCode SQL problems today' },
+  33: { dsa: ['t6','dp5'], python: ['py3','py5'], resolveDays: [31], note:'SQL + OS theory today (see timetable)' },
+  34: { dsa: ['a1','s3','dp7'], python: ['py8','py12'], resolveDays: [32], note:'SQL: Window functions + CTEs practice' },
+  35: { dsa: ['l1','t1','dp11'], python: ['py7','py10'], resolveDays: [33,34], note:'Phase 2 ends! Timed mock: 4 problems 90min' },
+  36: { dsa: ['dp8','dp12'], python: ['py9','py11'], resolveDays: [35], note:'System Design starts! Watch ByteByteGo URL Shortener' },
+  37: { dsa: ['s5','st4'], python: ['py1','py4'], resolveDays: [36], note:'System Design: Rate Limiter concepts' },
+  38: { dsa: ['dp1','dp5','t1'], python: ['py2','py6'], resolveDays: [37], note:'Start FastAPI project skeleton today' },
+  39: { dsa: ['a4','a9','s4'], python: ['py8','py12'], resolveDays: [38], note:'Project: add JWT auth endpoint' },
+  40: { dsa: ['dp7','t7','l5'], python: ['py3','py7'], resolveDays: [39], note:'System Design: Design Twitter Feed (ByteByteGo)' },
+  41: { dsa: ['dp11','dp12'], python: ['py9','py10'], resolveDays: [40], note:'Project: add PostgreSQL models + CRUD' },
+  42: { dsa: ['a1','s1','t2'], python: ['py5','py11'], resolveDays: [41], note:'Saturday: re-solve toughest 5 problems' },
+  43: { dsa: ['dp2','dp3','dp9'], python: ['py4','py8'], resolveDays: [42], note:'Project: add Redis caching layer' },
+  44: { dsa: ['t5','t6','t10'], python: ['py6','py12'], resolveDays: [43], note:'Project: async background tasks' },
+  45: { dsa: ['a9','s3','dp5'], python: ['py1','py9'], resolveDays: [44], note:'Deploy project on Render (free tier)' },
+  46: { dsa: ['l3','l5','st2'], python: ['py2','py7'], resolveDays: [45], note:'Record 2-min demo video of your project' },
+  47: { dsa: ['dp7','dp11','t7'], python: ['py3','py10'], resolveDays: [46], note:'Write clean README with architecture diagram' },
+  48: { dsa: ['a3','s6','dp1'], python: ['py5','py11'], resolveDays: [47], note:'Phase 3 done! Project live + system design solid' },
+  49: { dsa: ['a1','a4','a9','s3'], python: ['py8','py12'], resolveDays: [48], note:'Phase 4 starts! 2 Pramp mocks today' },
+  50: { dsa: ['l1','l4','l5'], python: ['py9','py10'], resolveDays: [49], note:'Mistake Notebook review — re-solve all flagged' },
+  51: { dsa: ['t1','t5','t7'], python: ['py1','py3'], resolveDays: [50], note:'SQL: 10 hard problems timed 30min each' },
+  52: { dsa: ['dp5','dp7','dp11'], python: ['py4','py6'], resolveDays: [51], note:'System Design mock: Design Instagram (explain aloud)' },
+  53: { dsa: ['s3','s5','st4'], python: ['py2','py8'], resolveDays: [52], note:'Behavioral: prepare 3 STAR stories' },
+  54: { dsa: ['a9','dp12','t10'], python: ['py7','py9'], resolveDays: [53], note:'Resume polish: STAR format, quantify impact' },
+  55: { dsa: ['a4','s4','dp3'], python: ['py11','py12'], resolveDays: [54], note:'Saturday: full timed mock — 6 problems 2 hours' },
+  56: { dsa: ['l5','t5','dp7'], python: ['py5','py10'], resolveDays: [55], note:'Start applying: 10 companies today on LinkedIn' },
+  57: { dsa: ['a1','s3','dp5'], python: ['py3','py6'], resolveDays: [56], note:'"Tell me about yourself" — practice 60-sec version' },
+  58: { dsa: ['t7','dp11','l4'], python: ['py4','py8'], resolveDays: [57], note:'Final Pramp mock + system design round' },
+  59: { dsa: ['a3','a9','s1'], python: ['py2','py9'], resolveDays: [58], note:'Review entire Mistake Notebook — last sweep' },
+  60: { dsa: ['a1','dp1','t1','s1'], python: ['py1','py5'], resolveDays: [59], note:'Day 60! You are ready. Apply aggressively. Trust the process.' },
+};
+
+const PATTERNS = [
+  'Two Pointers', 'Sliding Window', 'Hashing / HashMap', 'Binary Search',
+  'Stack / Monotonic Stack', 'Prefix Sum', 'Dynamic Programming (1D)',
+  'Dynamic Programming (2D)', 'BFS / Level Order', 'DFS / Recursion',
+  'Greedy', 'Linked List (Fast/Slow pointers)', 'Tree Traversal (In/Pre/Post)',
+  'Topological Sort', 'SQL Window Functions'
+];
+
+// ============================
+// STATE
+// ============================
+let state = {
+  startDate: null,
+  currentDay: 1,
+  streak: 0,
+  lastActiveDate: null,
+  solvedProblems: {},   // id -> true
+  completedDays: {},    // day -> true
+  partialDays: {},      // day -> taskCompletion %
+  tasksDone: {},        // "day_blockIndex_taskIndex" -> true
+  dayNotes: {},         // day -> string
+  mistakes: [],
+  patternsDone: {},     // pattern -> true
+  probFilter: 'all',
+  focus: defaultFocusState(),
+};
+
+let realtimeInterval = null;
+let focusInterval = null;
+
+function nowMinutesOfDay() {
+  const now = new Date();
+  return now.getHours() * 60 + now.getMinutes();
+}
+
+function formatDuration(totalMinutes) {
+  const mins = Math.max(0, totalMinutes);
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (h > 0 && m > 0) return `${h}h ${m}m`;
+  if (h > 0) return `${h}h`;
+  return `${m}m`;
+}
+
+function formatClock(now) {
+  return now.toLocaleTimeString('en-IN', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
+  });
+}
+
+function getRealtimeBlockStatus() {
+  const nowMins = nowMinutesOfDay();
+  const first = BLOCK_WINDOWS[0];
+  const last = BLOCK_WINDOWS[BLOCK_WINDOWS.length - 1];
+  let activeIndex = -1;
+  let nextIndex = -1;
+
+  for (let i = 0; i < BLOCK_WINDOWS.length; i++) {
+    const win = BLOCK_WINDOWS[i];
+    if (nowMins >= win.start && nowMins < win.end) {
+      activeIndex = i;
+      break;
+    }
+  }
+
+  if (activeIndex >= 0 && activeIndex < BLOCK_WINDOWS.length - 1) {
+    nextIndex = activeIndex + 1;
+  } else if (activeIndex === -1) {
+    nextIndex = BLOCK_WINDOWS.findIndex((w) => nowMins < w.start);
+  }
+
+  const minutesLeft = activeIndex >= 0 ? BLOCK_WINDOWS[activeIndex].end - nowMins : 0;
+  const dayWindow = Math.max(1, last.end - first.start);
+  const consumed = Math.max(0, Math.min(dayWindow, nowMins - first.start));
+  const windowPct = Math.round((consumed / dayWindow) * 100);
+
+  return {
+    activeIndex,
+    nextIndex,
+    minutesLeft,
+    windowPct,
+    beforeSchedule: nowMins < first.start,
+    afterSchedule: nowMins >= last.end,
+  };
+}
+
+function ensureFocusState() {
+  if (!state.focus || typeof state.focus !== 'object') {
+    state.focus = defaultFocusState();
+    return;
+  }
+  const defaults = defaultFocusState();
+  state.focus = { ...defaults, ...state.focus };
+}
+
+function loadState() {
+  const s = localStorage.getItem('placementos_state');
+  if (s) {
+    try { state = { ...state, ...JSON.parse(s) }; } catch(e) {}
+  }
+  ensureFocusState();
+  if (!state.startDate) {
+    state.startDate = new Date().toISOString().split('T')[0];
+    saveState();
+  }
+  updateCurrentDay();
+  updateStreak();
+}
+
+function saveState() {
+  localStorage.setItem('placementos_state', JSON.stringify(state));
+}
+
+function updateCurrentDay() {
+  if (!state.startDate) return;
+  const start = new Date(state.startDate);
+  const today = new Date();
+  const diff = Math.floor((today - start) / 86400000) + 1;
+  state.currentDay = Math.max(1, Math.min(60, diff));
+}
+
+function updateStreak() {
+  let streak = 0;
+  const today = new Date().toISOString().split('T')[0];
+  for (let d = state.currentDay; d >= 1; d--) {
+    if (state.completedDays[d]) streak++;
+    else break;
+  }
+  state.streak = streak;
+}
+
+function resetAll() {
+  localStorage.removeItem('placementos_state');
+  state = {
+    startDate: new Date().toISOString().split('T')[0],
+    currentDay: 1, streak: 0, lastActiveDate: null,
+    solvedProblems: {}, completedDays: {}, partialDays: {},
+    tasksDone: {}, dayNotes: {}, mistakes: [], patternsDone: {}, probFilter: 'all',
+  };
+  saveState();
+  renderAll();
+}
+
+// ============================
+// RENDER
+// ============================
+function renderAll() {
+  updateCurrentDay();
+  updateStreak();
+  renderSidebar();
+  renderToday();
+  renderGrid();
+  renderProblems();
+  renderMistakes();
+  renderOverview();
+  updateHeader();
+  updateLiveClock();
+}
+
+function updateHeader() {
+  const day = state.currentDay;
+  const phase = getPhase(day);
+  const ph = PHASE_INFO[phase];
+  document.getElementById('hdr-title').textContent = `Day ${day} of 60 — ${ph.name}`;
+  document.getElementById('hdr-sub').textContent = `${60 - day} days remaining · Stay focused`;
+  document.getElementById('streak-num').textContent = state.streak;
+  document.getElementById('date-badge').textContent = new Date().toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+}
+
+function updateLiveClock() {
+  const clockEl = document.getElementById('live-clock');
+  if (!clockEl) return;
+  clockEl.textContent = formatClock(new Date());
+}
+
+function renderSidebar() {
+  const day = state.currentDay;
+  const solved = Object.keys(state.solvedProblems).length;
+  const doneDays = Object.keys(state.completedDays).length;
+  document.getElementById('sb-day').textContent = day;
+  document.getElementById('sb-streak').textContent = state.streak;
+  document.getElementById('sb-solved').textContent = solved;
+  document.getElementById('sb-done-pct').textContent = Math.round(doneDays/60*100) + '%';
+  document.getElementById('nb-done').textContent = `${doneDays}/60`;
+  document.getElementById('nb-prob').textContent = solved;
+  document.getElementById('nb-mistakes').textContent = state.mistakes.length;
+}
+
+function renderToday() {
+  const day = state.currentDay;
+  const phase = getPhase(day);
+  const ph = PHASE_INFO[phase];
+  const dayData = DAY_PROBLEMS[day] || DAY_PROBLEMS[1];
+  const isDone = state.completedDays[day];
+
+  // Hero
+  document.getElementById('hero-daynum').textContent = String(day).padStart(2,'0');
+  const ptag = document.getElementById('hero-phase-tag');
+  ptag.textContent = ph.name;
+  ptag.className = 'today-phase-tag ' + ph.tag;
+
+  const titles = {
+    1:'Arrays, Strings & Hashing', 2:'Two Pointers + Linked List',
+    3:'Stack + Binary Search', 4:'Trees + BFS/DFS', 5:'Dynamic Programming',
+  };
+  const weekNum = Math.ceil(day/7);
+  document.getElementById('hero-title').textContent = titles[weekNum] || ph.name;
+
+  const note = dayData.note || `Solve today's problems, re-solve previous ones, and log your mistakes.`;
+  document.getElementById('hero-desc').textContent = note;
+
+  // Progress
+  const totalTasks = countTotalTasks(day);
+  const doneTasks = countDoneTasks(day);
+  const pct = totalTasks > 0 ? Math.round(doneTasks/totalTasks*100) : 0;
+  document.getElementById('day-prog-bar').style.width = pct + '%';
+  document.getElementById('day-prog-pct').textContent = pct + '%';
+  document.getElementById('ring-text').textContent = pct + '%';
+  const circumference = 150.8;
+  const offset = circumference - (pct/100)*circumference;
+  document.getElementById('ring-circle').style.strokeDashoffset = offset;
+
+  const btn = document.getElementById('complete-day-btn');
+  if (isDone) {
+    btn.textContent = '✓ Day Completed!';
+    btn.classList.add('day-done');
+  } else {
+    btn.innerHTML = '<span>✓</span> Mark Day Complete';
+    btn.classList.remove('day-done');
+  }
+
+  // Timetable
+  renderTimetable(day);
+  renderRealtimePanel(day);
+
+  // Problems
+  renderTodayProblems(day, dayData);
+
+  // Notes
+  const notesEl = document.getElementById('day-notes');
+  notesEl.value = state.dayNotes[day] || '';
+  notesEl.oninput = () => {
+    state.dayNotes[day] = notesEl.value;
+    saveState();
+  };
+
+  renderFocusTimer();
+}
+
+function renderRealtimePanel(day) {
+  const status = getRealtimeBlockStatus();
+  const nowBlockEl = document.getElementById('rt-now-block');
+  const leftEl = document.getElementById('rt-now-left');
+  const nextEl = document.getElementById('rt-next-block');
+  const windowEl = document.getElementById('rt-day-window');
+
+  if (status.beforeSchedule) {
+    nowBlockEl.textContent = 'Prep time before first block';
+    leftEl.textContent = `Starts in ${formatDuration(BLOCK_WINDOWS[0].start - nowMinutesOfDay())}`;
+  } else if (status.afterSchedule) {
+    nowBlockEl.textContent = 'Schedule complete for today';
+    leftEl.textContent = 'Great work. Plan tomorrow and recover well.';
+  } else if (status.activeIndex >= 0) {
+    const active = TIMETABLE_TEMPLATE[status.activeIndex];
+    nowBlockEl.textContent = active ? active.title : 'Current block';
+    leftEl.textContent = `${formatDuration(status.minutesLeft)} left`;
+  } else {
+    nowBlockEl.textContent = 'Between blocks';
+    leftEl.textContent = 'Take a short reset break';
+  }
+
+  if (status.nextIndex >= 0 && TIMETABLE_TEMPLATE[status.nextIndex]) {
+    nextEl.textContent = TIMETABLE_TEMPLATE[status.nextIndex].title;
+  } else {
+    nextEl.textContent = 'No further block today';
+  }
+
+  const first = BLOCK_WINDOWS[0];
+  const last = BLOCK_WINDOWS[BLOCK_WINDOWS.length - 1];
+  windowEl.textContent = `06:00 AM - 10:00 PM (${status.windowPct}% elapsed)`;
+}
+
+function countTotalTasks(day) {
+  return TIMETABLE_TEMPLATE.reduce((acc, block) => acc + block.tasks.length, 0);
+}
+
+function countDoneTasks(day) {
+  let count = 0;
+  TIMETABLE_TEMPLATE.forEach((block, bi) => {
+    block.tasks.forEach((_, ti) => {
+      if (state.tasksDone[`${day}_${bi}_${ti}`]) count++;
+    });
+  });
+  return count;
+}
+
+function getPhaseAccentClass(phase) {
+  return ['ph1-accent','ph2-accent','ph3-accent','ph4-accent'][phase-1] || 'ph1-accent';
+}
+
+function renderTimetable(day) {
+  const container = document.getElementById('timetable');
+  container.innerHTML = '';
+  const status = getRealtimeBlockStatus();
+
+  TIMETABLE_TEMPLATE.forEach((block, bi) => {
+    const allDone = block.tasks.every((_, ti) => state.tasksDone[`${day}_${bi}_${ti}`]);
+    const accentClass = block.phase > 0 ? getPhaseAccentClass(block.phase) : 'ph1-accent';
+    const isCurrent = status.activeIndex === bi;
+    const isPassed = status.activeIndex === -1 ? (status.afterSchedule ? true : false) : bi < status.activeIndex;
+    const blockStatus = isCurrent ? 'Live' : (isPassed ? 'Passed' : 'Upcoming');
+    const statusClass = isCurrent ? 'status-live' : (isPassed ? 'status-passed' : 'status-upcoming');
+
+    const tb = document.createElement('div');
+    tb.className = 'time-block ' + (allDone ? 'done ' : '') + (isCurrent ? 'current ' : '') + (isPassed ? 'passed ' : '') + accentClass;
+    tb.setAttribute('data-bi', String(bi));
+    tb.innerHTML = `
+      <div class="time-label">${block.time}</div>
+      <div class="time-connector">
+        <div class="time-dot"></div>
+        <div class="time-line"></div>
+      </div>
+      <div class="time-card ${allDone ? 'done' : ''} ${accentClass}">
+        <div class="tc-head">
+          <div class="tc-title">${block.title}</div>
+          <div class="tc-meta">
+            <span class="status-pill ${statusClass}">${blockStatus}</span>
+            <span class="tc-duration">${block.duration}</span>
+            <span class="tc-done-badge">Done</span>
+          </div>
+        </div>
+        <div class="tc-tasks">
+          ${block.tasks.map((task, ti) => {
+            const key = `${day}_${bi}_${ti}`;
+            const checked = state.tasksDone[key];
+            return `<div class="tc-task">
+              <div class="tc-task-check ${checked ? 'checked' : ''}" onclick="toggleTask('${key}')">${checked ? '✓' : ''}</div>
+              <div class="tc-task-text ${checked ? 'checked-text' : ''}">${task}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    container.appendChild(tb);
+  });
+}
+
+function toggleTask(key) {
+  state.tasksDone[key] = !state.tasksDone[key];
+  saveState();
+  renderToday();
+}
+
+function renderTodayProblems(day, dayData) {
+  const dsaProbs = (dayData.dsa || []).map(id => ALL_PROBLEMS.find(p => p.id === id)).filter(Boolean);
+  const pyProbs = (dayData.python || []).map(id => ALL_PROBLEMS.find(p => p.id === id)).filter(Boolean);
+
+  renderProblemList('today-problems', dsaProbs, day);
+  renderProblemList('today-python', pyProbs, day);
+
+  const dsaDone = dsaProbs.filter(p => state.solvedProblems[p.id]).length;
+  const pyDone = pyProbs.filter(p => state.solvedProblems[p.id]).length;
+  document.getElementById('dsa-count').textContent = `${dsaDone}/${dsaProbs.length}`;
+  document.getElementById('py-count').textContent = `${pyDone}/${pyProbs.length}`;
+}
+
+function renderProblemList(containerId, problems, day) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  if (!problems.length) {
+    container.innerHTML = '<div class="empty-msg">No problems assigned today</div>';
+    return;
+  }
+  problems.forEach(prob => {
+    const solved = state.solvedProblems[prob.id];
+    const item = document.createElement('div');
+    item.className = 'problem-item ' + (solved ? 'solved' : '');
+    item.innerHTML = `
+      <div class="prob-check" onclick="toggleProblem('${prob.id}')">${solved ? '✓' : ''}</div>
+      <div class="prob-name">${prob.name}</div>
+      <span class="prob-diff diff-${prob.diff.toLowerCase()}">${prob.diff}</span>
+      <span class="prob-type">${prob.type}</span>`;
+    container.appendChild(item);
+  });
+}
+
+function toggleProblem(id) {
+  state.solvedProblems[id] = !state.solvedProblems[id];
+  if (!state.solvedProblems[id]) delete state.solvedProblems[id];
+  saveState();
+  renderAll();
+}
+
+function toggleDayComplete() {
+  const day = state.currentDay;
+  state.completedDays[day] = !state.completedDays[day];
+  if (!state.completedDays[day]) delete state.completedDays[day];
+  updateStreak();
+  saveState();
+  renderAll();
+}
+
+function renderGrid() {
+  const container = document.getElementById('day-grid');
+  container.innerHTML = '';
+  const phaseColors = { 1:'#e94560', 2:'#f5a623', 3:'#00d4aa', 4:'#8b5cf6' };
+
+  for (let d = 1; d <= 60; d++) {
+    const cell = document.createElement('div');
+    const phase = getPhase(d);
+    const isCurrent = d === state.currentDay;
+    const isDone = state.completedDays[d];
+    const isFuture = d > state.currentDay;
+    cell.className = 'day-cell' + (isCurrent ? ' current' : '') + (isDone ? ' completed' : '') + (isFuture ? ' future' : '');
+    cell.textContent = d;
+    cell.title = `Day ${d} — ${PHASE_INFO[phase].name}`;
+    if (!isFuture) cell.onclick = () => goToDay(d);
+    container.appendChild(cell);
+  }
+
+  renderWeeklySummary();
+}
+
+function renderWeeklySummary() {
+  const container = document.getElementById('weekly-summary');
+  container.innerHTML = '';
+  for (let w = 1; w <= 8; w++) {
+    const start = (w-1)*7 + 1;
+    const end = Math.min(w*7, 60);
+    let done = 0, solved = 0;
+    for (let d = start; d <= end; d++) {
+      if (state.completedDays[d]) done++;
+    }
+    const wc = document.createElement('div');
+    wc.className = 'ov-card';
+    wc.innerHTML = `<div class="ov-val" style="font-size:1.2rem;color:var(--${done === (end-start+1) ? 'teal' : 'red'})">${done}/${end-start+1}</div><div class="ov-lbl">Week ${w}</div><div class="ov-sub">Days ${start}–${end}</div>`;
+    container.appendChild(wc);
+  }
+}
+
+function goToDay(d) {
+  state.currentDay = d;
+  switchView('today');
+  renderAll();
+}
+
+function renderProblems() {
+  const container = document.getElementById('all-problems');
+  container.innerHTML = '';
+  const filter = state.probFilter || 'all';
+  document.querySelectorAll('#prob-filters .btn').forEach((btn) => {
+    btn.style.opacity = '.5';
+    const match = btn.getAttribute('onclick') || '';
+    if (match.includes(`'${filter}'`)) btn.style.opacity = '1';
+  });
+  const probs = filter === 'all' ? ALL_PROBLEMS : ALL_PROBLEMS.filter(p => p.type === filter);
+  probs.forEach(prob => {
+    const solved = state.solvedProblems[prob.id];
+    const item = document.createElement('div');
+    item.className = 'problem-item ' + (solved ? 'solved' : '');
+    item.style.marginBottom = '5px';
+    item.innerHTML = `
+      <div class="prob-check" onclick="toggleProblem('${prob.id}')">${solved ? '✓' : ''}</div>
+      <div class="prob-name">${prob.name}</div>
+      <span class="prob-diff diff-${prob.diff.toLowerCase()}">${prob.diff}</span>
+      <span class="prob-type">${prob.type}</span>
+      <span style="font-size:.6rem;font-family:var(--mono);color:var(--text3);background:var(--bg4);padding:2px 6px;border-radius:8px">Ph${prob.phase}</span>`;
+    container.appendChild(item);
+  });
+  document.getElementById('nb-prob').textContent = Object.keys(state.solvedProblems).length;
+}
+
+function filterProblems(type, btnEl) {
+  state.probFilter = type;
+  document.querySelectorAll('#prob-filters .btn').forEach(b => b.style.opacity = '.5');
+  if (btnEl) btnEl.style.opacity = '1';
+  renderProblems();
+}
+
+function renderMistakes() {
+  const list = document.getElementById('mistake-list');
+  list.innerHTML = '';
+  if (!state.mistakes.length) {
+    list.innerHTML = '<div class="empty-msg">No mistakes logged yet. Start adding problems you got wrong.</div>';
+  } else {
+    state.mistakes.forEach((m, i) => {
+      const item = document.createElement('div');
+      item.className = 'mistake-item';
+      item.innerHTML = `<div><strong style="color:var(--text)">${m.prob}</strong><br><span>${m.note}</span></div><button class="mistake-del" onclick="deleteMistake(${i})">✕</button>`;
+      list.appendChild(item);
+    });
+  }
+
+  // Pattern checklist
+  const pc = document.getElementById('pattern-checklist');
+  pc.innerHTML = '';
+  PATTERNS.forEach(p => {
+    const done = state.patternsDone[p];
+    const item = document.createElement('div');
+    item.className = 'problem-item ' + (done ? 'solved' : '');
+    item.innerHTML = `<div class="prob-check" onclick="togglePattern('${p}')">${done ? '✓' : ''}</div><div class="prob-name">${p}</div>`;
+    pc.appendChild(item);
+  });
+
+  document.getElementById('nb-mistakes').textContent = state.mistakes.length;
+}
+
+function addMistake() {
+  const prob = document.getElementById('mistake-prob').value.trim();
+  const note = document.getElementById('mistake-note').value.trim();
+  if (!prob) return;
+  state.mistakes.push({ prob, note: note || 'Review needed', date: new Date().toLocaleDateString() });
+  document.getElementById('mistake-prob').value = '';
+  document.getElementById('mistake-note').value = '';
+  saveState();
+  renderMistakes();
+  renderSidebar();
+}
+
+function deleteMistake(i) {
+  state.mistakes.splice(i, 1);
+  saveState();
+  renderMistakes();
+  renderSidebar();
+}
+
+function togglePattern(p) {
+  state.patternsDone[p] = !state.patternsDone[p];
+  if (!state.patternsDone[p]) delete state.patternsDone[p];
+  saveState();
+  renderMistakes();
+}
+
+function renderOverview() {
+  const day = state.currentDay;
+  document.getElementById('ov-day').textContent = day;
+  document.getElementById('ov-remaining').textContent = `${60-day} days remaining`;
+  document.getElementById('ov-streak').textContent = state.streak;
+  document.getElementById('ov-solved').textContent = Object.keys(state.solvedProblems).length;
+  document.getElementById('ov-mistakes').textContent = state.mistakes.length;
+}
+
+// ============================
+// NAVIGATION
+// ============================
+function switchView(viewName) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav .nav-item[data-view]').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  const nav = document.querySelector(`.sidebar-nav .nav-item[data-view="${viewName}"]`);
+  if (nav) nav.classList.add('active');
+
+  const titles = {
+    today: "Today's Schedule",
+    tracker: "60-Day Progress Grid",
+    problems: "Problem Bank",
+    mistakes: "Mistake Notebook",
+    overview: "Overview & Stats",
+  };
+  document.getElementById('hdr-title').textContent = titles[viewName] || "PlacementOS";
+
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+function jumpToPhase(phase) {
+  // Handled by renderToday showing current day
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+document.getElementById('overlay').onclick = () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+};
+
+// ============================
+// INIT
+// ============================
+window.onload = () => {
+  loadState();
+  renderAll();
+};
+</script>
+</body>
+</html>
