@@ -5,14 +5,35 @@ import { isRealtimeEnabled, saveProgress, subscribeProgress } from './firebase';
 const LOCAL_KEY = 'placementos_react_progress_v1';
 const SINGLE_TRACKER_ID = 'single-user-progress';
 
+function startOfLocalDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function formatLocalISODate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function parseLocalISODate(value) {
+  const [year, month, day] = String(value || '').split('-').map(Number);
+
+  if (!year || !month || !day) {
+    return startOfLocalDay(new Date());
+  }
+
+  return new Date(year, month - 1, day);
+}
+
 function getTodayISO() {
-  return new Date().toISOString().split('T')[0];
+  return formatLocalISODate(new Date());
 }
 
 function getTomorrowISO() {
-  const now = new Date();
-  now.setDate(now.getDate() + 1);
-  return now.toISOString().split('T')[0];
+  const tomorrow = startOfLocalDay(new Date());
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return formatLocalISODate(tomorrow);
 }
 
 function defaultState() {
@@ -29,9 +50,9 @@ function defaultState() {
 }
 
 function dayFromStart(startDate) {
-  const start = new Date(startDate);
-  const now = new Date();
-  const diff = Math.floor((now - start) / 86400000) + 1;
+  const start = parseLocalISODate(startDate);
+  const today = startOfLocalDay(new Date());
+  const diff = Math.floor((today - start) / 86400000) + 1;
   return Math.max(1, Math.min(DAY_COUNT, diff));
 }
 
