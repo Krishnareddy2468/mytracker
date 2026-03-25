@@ -1,21 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-  --sans-font: 'DM Sans', sans-serif;
-  --title-font: 'Space Grotesk', sans-serif;
+  --sans-font: 'Inter', sans-serif;
+  --title-font: 'Outfit', sans-serif;
   --mono-font: 'JetBrains Mono', monospace;
-  --bg-main: #eef3f9;
-  --bg-surface: #ffffff;
-  --bg-soft: #f6f9fd;
-  --ink-main: #10243d;
-  --ink-muted: #5b6f89;
-  --border-soft: #d4dfed;
-  --brand: #1f6feb;
-  --brand-2: #2fa6ff;
-  --success: #12806a;
-  --danger: #c6464d;
-  --sidebar-a: #112136;
-  --sidebar-b: #172f4d;
+  
+  /* Deep, rich dark theme */
+  --bg-main: #0B0E14;
+  --bg-surface: rgba(20, 24, 34, 0.6);
+  --bg-soft: rgba(30, 36, 48, 0.4);
+  
+  --ink-main: #F8FAFC;
+  --ink-muted: #94A3B8;
+  --border-soft: rgba(148, 163, 184, 0.15);
+  --border-glow: rgba(56, 189, 248, 0.3);
+  
+  /* Vibrant accents */
+  --brand: #38BDF8;
+  --brand-2: #818CF8;
+  --brand-glow: rgba(56, 189, 248, 0.5);
+  
+  --accent-warm: #F472B6;
+  --accent-warn: #FBBF24;
+  
+  --success: #10B981;
+  --success-glow: rgba(16, 185, 129, 0.4);
+  --danger: #EF4444;
+  
+  --sidebar-bg: rgba(15, 23, 42, 0.65);
+  
+  --phase-1: #F472B6;
+  --phase-2: #FBBF24;
+  --phase-3: #34D399;
+  --phase-4: #60A5FA;
 }
 
 * {
@@ -27,13 +44,18 @@ body,
 #root {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  min-height: 100vh;
 }
 
 body {
   font-family: var(--sans-font);
   color: var(--ink-main);
   background: var(--bg-main);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 25%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -41,10 +63,13 @@ h2,
 h3,
 h4 {
   font-family: var(--title-font);
+  letter-spacing: -0.02em;
 }
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
+  outline: none;
 }

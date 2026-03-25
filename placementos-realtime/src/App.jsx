@@ -113,6 +113,20 @@ function App() {
     return matchesFilter && matchesSearch;
   }), [allProblemItems, problemFilter, problemSearch]);
 
+  const autoPlanPriorities = useMemo(() => {
+    const missed = [];
+    for (let d = 1; d < day; d++) {
+      const pastPlan = DAY_PLAN[d];
+      if (!pastPlan) continue;
+      [...pastPlan.dsa, ...pastPlan.python].forEach(id => {
+        if (!progress.solvedProblems[id] && !missed.includes(id)) {
+          missed.push(id);
+        }
+      });
+    }
+    return missed.slice(0, 3).map(id => PROBLEMS[id]).filter(Boolean);
+  }, [day, progress.solvedProblems]);
+
   const completion = taskTotal ? Math.round((taskDone / taskTotal) * 100) : 0;
   const solvedProblemCount = allProblemItems.filter((problem) => progress.solvedProblems[problem.id]).length;
   const revisedTheoryCount = CSE_QUESTIONS.filter((item) => progress.solvedProblems[item.id]).length;
@@ -583,6 +597,16 @@ function App() {
           </div>
 
           <div className="stack">
+            {autoPlanPriorities.length > 0 && (
+              <section className="panel stack auto-plan-section">
+                <div className="panel-head">
+                  <h3>Auto-Pilot Recovery</h3>
+                  <p>Dynamically planned from missed past tasks.</p>
+                </div>
+                {renderDailyCards(autoPlanPriorities, 'priority')}
+              </section>
+            )}
+
             <section className="panel stack">
               <div className="panel-head">
                 <h3>Today&apos;s DSA Picks</h3>
