@@ -633,7 +633,7 @@ function App() {
           <p>Sync: <strong>{syncMode}</strong></p>
           <p className="sync-sub">Progress saves automatically so you can restart fast every day.</p>
           <button className="ghost" onClick={() => startFromTomorrow()}>
-            Start 60-Day Plan
+            Start Plan From Today
           </button>
           <button className="ghost danger" onClick={() => {
             if (window.confirm('Reset all 60-day progress?')) resetAll();

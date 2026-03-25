@@ -38,7 +38,7 @@ function getTomorrowISO() {
 
 function defaultState() {
   return {
-    startDate: getTomorrowISO(),
+    startDate: getTodayISO(),
     selectedDay: 1,
     tasksDone: {},
     solvedProblems: {},
@@ -56,6 +56,11 @@ function dayFromStart(startDate) {
   return Math.max(1, Math.min(DAY_COUNT, diff));
 }
 
+function normalizeStartDate(startDate) {
+  const todayISO = getTodayISO();
+  return startDate && startDate <= todayISO ? startDate : todayISO;
+}
+
 function calcStreak(completedDays, currentDay) {
   let streak = 0;
   for (let d = currentDay; d >= 1; d -= 1) {
@@ -71,10 +76,12 @@ export function useProgressStore() {
     if (!saved) return defaultState();
     try {
       const parsed = JSON.parse(saved);
-      const nowDay = dayFromStart(parsed.startDate || getTodayISO());
+      const startDate = normalizeStartDate(parsed.startDate);
+      const nowDay = dayFromStart(startDate);
       return {
         ...defaultState(),
         ...parsed,
+        startDate,
         selectedDay: nowDay,
         streak: calcStreak(parsed.completedDays || {}, nowDay),
       };
@@ -89,10 +96,12 @@ export function useProgressStore() {
   useEffect(() => {
     const unsub = subscribeProgress(SINGLE_TRACKER_ID, (remote) => {
       ignoreRemoteRef.current = true;
-      const nowDay = dayFromStart(remote.startDate || getTodayISO());
+      const startDate = normalizeStartDate(remote.startDate);
+      const nowDay = dayFromStart(startDate);
       setProgress((prev) => ({
         ...prev,
         ...remote,
+        startDate,
         selectedDay: nowDay,
         streak: calcStreak(remote.completedDays || {}, nowDay),
       }));
@@ -137,9 +146,11 @@ export function useProgressStore() {
   const update = (fn) => {
     setProgress((prev) => {
       const next = fn(prev);
-      const nowDay = dayFromStart(next.startDate);
+      const startDate = normalizeStartDate(next.startDate);
+      const nowDay = dayFromStart(startDate);
       return {
         ...next,
+        startDate,
         selectedDay: Math.max(1, Math.min(DAY_COUNT, next.selectedDay || nowDay)),
         streak: calcStreak(next.completedDays, nowDay),
       };
@@ -179,7 +190,7 @@ export function useProgressStore() {
     startFromTomorrow: () => {
       setProgress((prev) => ({
         ...prev,
-        startDate: getTomorrowISO(),
+        startDate: getTodayISO(),
         selectedDay: 1,
         streak: 0,
       }));
