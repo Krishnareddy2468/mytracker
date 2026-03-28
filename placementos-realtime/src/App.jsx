@@ -18,6 +18,7 @@ import {
   getDateForPlanDay,
   getPhaseMeta,
   minutesToClock,
+  AI_ENGINEER_SKILLS,
 } from './data';
 import { useProgressStore } from './useProgressStore';
 
@@ -28,6 +29,7 @@ const VIEWS = [
   { id: 'problems', label: 'Problem Bank' },
   { id: 'toolkit', label: 'Toolkit' },
   { id: 'grid', label: '60-Day Grid' },
+  { id: 'ai', label: 'AI Engineer' },
 ];
 
 const DAILY_LABELS = ['Pick 1', 'Pick 2', 'Pick 3'];
@@ -259,38 +261,48 @@ function App() {
 
           <section className="panel stack">
             <div className="panel-head">
-              <h3>Interview Questions + Design Cases</h3>
-              <p>Explain one theory answer and one design case out loud every day.</p>
+              <h3>Today's Interview Focus</h3>
+              <p>Explain one theory answer and one design case out loud today.</p>
             </div>
             <ul className="problem-list">
-              {CSE_QUESTIONS.map((question) => (
-                <li key={question.id}>
+              {[todayCoreQuestion].map((question) => (
+                <li key={question.id} className="today-focus-item">
                   <button className={`check ${progress.solvedProblems[question.id] ? 'done' : ''}`} onClick={() => toggleProblem(question.id)}>
                     {progress.solvedProblems[question.id] ? '✓' : ''}
                   </button>
-                  <div>
+                  <div className="question-content">
                     <div className="list-meta-row">
-                      <strong>{question.subject}</strong>
-                      {question.id === todayCoreQuestion.id ? <span className="focus-pill subtle">Today</span> : null}
+                      <strong>{question.subject} Theory</strong>
+                      <span className="focus-pill">Today's Focus</span>
                     </div>
-                    <p>{question.question}</p>
+                    <p className="question-text">{question.question}</p>
+                    {question.answer && (
+                      <div className="answer-box">
+                        <p>{question.answer}</p>
+                        {question.youtube && (
+                          <a href={question.youtube} target="_blank" rel="noreferrer" className="youtube-link">
+                            ► Watch Video
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
             <div className="pattern-grid">
-              {SYSTEM_DESIGN_CASES.map((item) => {
+              {[todaySystemCase].map((item) => {
                 const done = Boolean(progress.solvedProblems[`system:${item.id}`]);
                 return (
-                  <article key={item.id} className={`pattern-card ${done ? 'done' : ''}`}>
+                  <article key={item.id} className={`pattern-card ${done ? 'done' : ''} today-focus-item`}>
                     <div className="pattern-head">
                       <button className={`check ${done ? 'done' : ''}`} onClick={() => toggleProblem(`system:${item.id}`)}>
                         {done ? '✓' : ''}
                       </button>
-                      <div>
+                      <div style={{ width: '100%' }}>
                         <div className="list-meta-row">
-                          <h4>{item.title}</h4>
-                          {item.id === todaySystemCase.id ? <span className="focus-pill subtle">Today</span> : null}
+                          <h4>System Design: {item.title}</h4>
+                          <span className="focus-pill">Today's Case</span>
                         </div>
                         <p>{item.prompt}</p>
                       </div>
@@ -446,6 +458,32 @@ function App() {
                 </button>
               );
             })}
+          </div>
+        </section>
+      );
+    }
+
+    if (activeView === 'ai') {
+      return (
+        <section className="panel stack">
+          <div className="panel-head">
+            <h3>AI Engineer One-Shot Learning</h3>
+            <p>High-yield concepts to revise for ML/AI roles.</p>
+          </div>
+          <div className="ai-grid">
+            {AI_ENGINEER_SKILLS.map((skill) => (
+              <article key={skill.id} className="ai-card">
+                <div className="ai-card-header">
+                  <h4>{skill.title}</h4>
+                </div>
+                <p>{skill.description}</p>
+                {skill.youtube && (
+                  <a href={skill.youtube} target="_blank" rel="noreferrer" className="youtube-link mt-2">
+                    ► Watch Tutorial
+                  </a>
+                )}
+              </article>
+            ))}
           </div>
         </section>
       );

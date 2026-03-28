@@ -20,10 +20,10 @@ export const TARGET_ROLES = [
 ];
 
 export const PHASES = [
-  { id: 1, start: 1, end: 15, name: 'Foundation Lock-In', focus: 'Arrays, strings, linked list, stack, binary search', color: '#ff6b3d' },
-  { id: 2, start: 16, end: 35, name: 'Advanced DSA + SQL + CS', focus: 'Trees, graphs, DP, SQL, OS, DBMS, CN', color: '#ffb020' },
-  { id: 3, start: 36, end: 50, name: 'System Design + Project', focus: 'Design practice and one strong backend project', color: '#0db39e' },
-  { id: 4, start: 51, end: 60, name: 'Mock + Interview Finish', focus: 'Mocks, revision, resume, HR stories', color: '#2979ff' },
+  { id: 1, start: 1, end: 15, name: 'Foundation Lock-In', focus: 'Arrays, strings, linked list, stack, binary search', color: '#db2777' },
+  { id: 2, start: 16, end: 35, name: 'Advanced DSA & ML Basics', focus: 'Trees, DP, SQL, Pandas, Core ML Metrics', color: '#d97706' },
+  { id: 3, start: 36, end: 50, name: 'System Design & AI Project', focus: 'RAG, LangChain, and one strong AI/LLM deployment', color: '#059669' },
+  { id: 4, start: 51, end: 60, name: 'Mock + Interview Finish', focus: 'Mocks, revision, ML resumes, Deep Learning prep', color: '#2563eb' },
 ];
 
 export const ROADMAP_WEEKS = [
@@ -86,13 +86,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 5',
     days: 'Days 29-35',
     phaseId: 2,
-    title: 'SQL + CS Fundamentals',
+    title: 'SQL, CS & Data Analysis',
     bullets: [
-      'Joins, group by, window functions',
-      'Top-N per group, CTEs, deduplication',
-      'OS: process/thread, deadlock, memory',
-      'DBMS: ACID, normalization, indexing',
-      'CN: TCP/UDP, HTTP/HTTPS, DNS',
+      'SQL Joins, group by, window functions',
+      'OS/DBMS theory (ACID, Normalization)',
+      'Pandas/NumPy data cleaning & EDA',
+      'Intro to ML metrics (Precision, Recall, F1)',
     ],
   },
   {
@@ -100,12 +99,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 6',
     days: 'Days 36-42',
     phaseId: 3,
-    title: 'System Design',
+    title: 'Design & ML Architecture',
     bullets: [
-      'URL Shortener, Rate Limiter, Chat System',
-      'Feed design and cache thinking',
-      'Load balancer, CDN, SQL vs NoSQL',
-      'One design explanation every day',
+      'URL Shortener, Chat System, Rate Limiter',
+      'RAG pipeline principles (Embeddings, Pinecone)',
+      'Prompt Engineering constraints & CoT',
+      'One design/ML explanation every day',
     ],
   },
   {
@@ -113,11 +112,11 @@ export const ROADMAP_WEEKS = [
     label: 'Week 7',
     days: 'Days 43-50',
     phaseId: 3,
-    title: 'Build the Project',
+    title: 'Build the AI/Backend Project',
     bullets: [
-      'One backend or AI project only',
-      'FastAPI + PostgreSQL + Redis',
-      'Auth, async task, clean README',
+      'One strong AI or Backend project',
+      'FastAPI + LangChain + Vector DB target',
+      'Model integration (HuggingFace / OpenAI)',
       'Deploy and prepare demo video',
     ],
   },
@@ -126,12 +125,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 8',
     days: 'Days 51-60',
     phaseId: 4,
-    title: 'Mock Interviews + Resume Finish',
+    title: 'Mock Interviews + ML Resume Finish',
     bullets: [
       'Timed mock interviews',
       'Re-solve mistake notebook problems',
-      'One system design discussion daily',
-      'Resume updates, STAR stories, HR prep',
+      'Revise Deep Learning (CNNs, RNNs, Backprop)',
+      'Resume updates, STAR stories, specific AI metrics',
       'LinkedIn and application push',
     ],
   },
@@ -387,14 +386,133 @@ export const CSE_CORE_SUBJECTS = [
 ];
 
 export const CSE_QUESTIONS = [
-  { id: 'cse1', subject: 'OS', subjectId: 'os', question: 'How does context switching work and why is it expensive?' },
-  { id: 'cse2', subject: 'OS', subjectId: 'os', question: 'Process vs thread with backend examples.' },
-  { id: 'cse3', subject: 'DBMS', subjectId: 'dbms', question: 'Explain ACID properties and where each can fail.' },
-  { id: 'cse4', subject: 'DBMS', subjectId: 'dbms', question: 'When should you add a composite index?' },
-  { id: 'cse5', subject: 'CN', subjectId: 'cn', question: 'Trace what happens when you open a website in a browser.' },
-  { id: 'cse6', subject: 'CN', subjectId: 'cn', question: 'HTTP, HTTPS and WebSockets differences.' },
-  { id: 'cse7', subject: 'SQL', subjectId: 'sql', question: 'How are window functions different from GROUP BY?' },
-  { id: 'cse8', subject: 'SQL', subjectId: 'sql', question: 'How would you solve Top-N per group in SQL?' },
+  { 
+    id: 'cse1', subject: 'OS', subjectId: 'os', question: 'How does context switching work and why is it expensive?',
+    answer: 'Context switching is the process of storing the state of an active process/thread so that it can be resumed later, and loading the state of another. It is expensive because it involves saving/loading CPU registers, program counters, updating PCB (Process Control Block), and most importantly, it flushes the CPU cache and TLB (Translation Lookaside Buffer), which drastically reduces cache hits for the new process.',
+    youtube: 'https://www.youtube.com/watch?v=1KpgOaYyM9U'
+  },
+  { 
+    id: 'cse2', subject: 'OS', subjectId: 'os', question: 'Process vs thread with backend examples.',
+    answer: 'A process is an isolated execution environment with its own memory space (e.g., a completely separate Node.js instance). A thread is a lightweight execution unit within a process, sharing the same memory space but having its own stack and registers (e.g., Java worker threads handling concurrent requests). Processes are heavier, fault-tolerant (one crash doesn\'t crash others). Threads are lightweight, less fault-tolerant. Example: Nginx uses worker processes; Tomcat uses a thread pool.',
+    youtube: 'https://www.youtube.com/watch?v=4rLW7zg21gI'
+  },
+  { 
+    id: 'cse3', subject: 'DBMS', subjectId: 'dbms', question: 'Explain ACID properties and where each can fail.',
+    answer: 'Atomicity: All-or-nothing (fails if power cuts mid-transaction). Consistency: Database stays in a valid state (fails if constraints are violated). Isolation: Concurrent transactions don\'t interfere (fails in race conditions causing dirty reads/phantom reads). Durability: Committed data is permanent (fails if disk corrupts before WAL is written).',
+    youtube: 'https://www.youtube.com/watch?v=wymJEE-MKeA'
+  },
+  { 
+    id: 'cse4', subject: 'DBMS', subjectId: 'dbms', question: 'When should you add a composite index?',
+    answer: 'Add a composite (multi-column) index when a query filters on multiple columns simultaneously (e.g., WHERE category_id = 1 AND status = "active"). The order matters (Leftmost Prefix Rule) — the index is only fully utilized if queries use the prefix columns of the index.',
+    youtube: 'https://www.youtube.com/watch?v=p3wG0l7D-vI'
+  },
+  { 
+    id: 'cse5', subject: 'CN', subjectId: 'cn', question: 'Trace what happens when you open a website in a browser.',
+    answer: '1. DNS Resolution (Browser cache -> OS cache -> Router -> ISP DNS -> Root/TLD servers). 2. TCP 3-way Handshake. 3. TLS Negotiation for HTTPS. 4. HTTP GET request sent. 5. Server processes and responds with HTML. 6. Browser parses HTML, fetches assets (CSS, JS, images), builds DOM tree, and renders.',
+    youtube: 'https://www.youtube.com/watch?v=sFytEGEIaNg'
+  },
+  { 
+    id: 'cse6', subject: 'CN', subjectId: 'cn', question: 'HTTP, HTTPS and WebSockets differences.',
+    answer: 'HTTP is stateless and unencrypted. HTTPS adds a TLS/SSL encryption layer. Both are half-duplex, client-initiated request-response protocols. WebSockets provide a full-duplex, persistent, bidirectional connection over a single TCP connection, ideal for real-time apps like chat or live trading.',
+    youtube: 'https://www.youtube.com/watch?v=1BvgM9gAepg'
+  },
+  { 
+    id: 'cse7', subject: 'SQL', subjectId: 'sql', question: 'How are window functions different from GROUP BY?',
+    answer: 'GROUP BY aggregates data into a single row per group, reducing the number of rows. Window functions perform aggregations over a "window" of rows related to the current row, but retain ALL original rows without collapsing them. Example: Getting a running total or ranking within a partition.',
+    youtube: 'https://www.youtube.com/watch?v=Ww71knvhQ-s'
+  },
+  { 
+    id: 'cse8', subject: 'SQL', subjectId: 'sql', question: 'How would you solve Top-N per group in SQL?',
+    answer: 'Use the ROW_NUMBER(), DENSE_RANK() or RANK() window functions with PARTITION BY the group column and ORDER BY the ranking criteria, then wrap it in a CTE (Common Table Expression) or Subquery and filter WHERE rank <= N.',
+    youtube: 'https://www.youtube.com/watch?v=wH6ZgKIpgYQ'
+  },
+];
+
+export const AI_ENGINEER_SKILLS = [
+  {
+    id: 'ai_python',
+    title: '1. Python for AI & Data Science ',
+    description: 'Master Numpy for fast vector/matrix operations and Pandas for DataFrames. Learn to write clean, vectorized code instead of pure Python loops.',
+    youtube: 'https://www.youtube.com/watch?v=r-uOLxNrNk8'
+  },
+  {
+    id: 'ai_math',
+    title: '2. Math & Stats Prerequisites',
+    description: 'Linear Algebra (Matrices, Dot Products, Eigenvectors), Calculus (Derivatives, Gradients, Partial derivatives), and Probability (Distributions, Bayes Theorem).',
+    youtube: 'https://www.youtube.com/watch?v=khKU-p_gCqg'
+  },
+  {
+    id: 'ai_data',
+    title: '3. Exploratory Data Analysis (EDA)',
+    description: 'Data cleaning, handling missing values, encoding categoricals, standard/min-max scaling, and visualization using Matplotlib/Seaborn. Learn to extract meaning from datasets.',
+    youtube: 'https://www.youtube.com/watch?v=a9UrKTVEeZA'
+  },
+  {
+    id: 'ai_ml_1',
+    title: '4. Supervised Machine Learning',
+    description: 'Understand Linear Regression (predicting values) and Logistic Regression/SVMs (classification). Learn how cost functions and Gradient Descent optimize weights.',
+    youtube: 'https://www.youtube.com/watch?v=Gv9_4yMHFhI'
+  },
+  {
+    id: 'ai_ml_2',
+    title: '5. Trees, Ensembles & Unsupervised ML',
+    description: 'Decision Trees, Random Forests, and powerful Gradient Boosting algorithms like XGBoost/LightGBM. For unsupervised: K-Means clustering and PCA (Dimensionality Reduction).',
+    youtube: 'https://www.youtube.com/watch?v=O2L2Uv9pdDA'
+  },
+  {
+    id: 'ai_dl_1',
+    title: '6. Deep Learning Foundations',
+    description: 'Multilayer Perceptrons (MLPs), Forward vs Backpropagation, Activation Functions (ReLU, Softmax), and advanced optimization methods like Adam & RMSprop.',
+    youtube: 'https://www.youtube.com/watch?v=aircAruvnKk'
+  },
+  {
+    id: 'ai_cv',
+    title: '7. Computer Vision: CNNs',
+    description: 'Convolutional layers, pooling, stride, padding, and advanced architectures like ResNet (residual connections) for image classification and object detection.',
+    youtube: 'https://www.youtube.com/watch?v=YRhxdVk_sIs'
+  },
+  {
+    id: 'ai_nlp_1',
+    title: '8. Sequence Models: RNNs & LSTMs',
+    description: 'Handling sequential data (text, time-series) using Recurrent Neural Networks, LSTMs, GRUs, and understanding the vanishing gradient problem in pure RNNs.',
+    youtube: 'https://www.youtube.com/watch?v=YCzL96nL7j0'
+  },
+  {
+    id: 'ai_transformer',
+    title: '9. Transformers & Self-Attention',
+    description: 'The core architecture behind all modern LLMs. Understand the "Attention Is All You Need" paper, Query-Key-Value matrices, Positional Encodings, and Encoder-Decoder architectures (BERT vs GPT).',
+    youtube: 'https://www.youtube.com/watch?v=SZorAJ4I-sA'
+  },
+  {
+    id: 'ai_prompt',
+    title: '10. Advanced Prompt Engineering',
+    description: 'Master Few-Shot Prompting, Chain-of-Thought (CoT) reasoning, System Prompts, and structural output constraints (JSON/Pydantic) to force reliable LLM behaviors.',
+    youtube: 'https://www.youtube.com/watch?v=dOxUroR57xs'
+  },
+  {
+    id: 'ai_rag',
+    title: '11. RAG (Retrieval-Augmented Generation)',
+    description: 'Solve LLM hallucinations by building RAG pipelines: Generating dense text Embeddings, vector databases (Pinecone/Milvus), cosine similarity search, and dynamic context injection.',
+    youtube: 'https://www.youtube.com/watch?v=T-D1OfcDW1M'
+  },
+  {
+    id: 'ai_langchain',
+    title: '12. LangChain & AI Agents',
+    description: 'Orchestrating complex workflows using LangChain/LlamaIndex. Building dynamic AI Agents that use function calling (tools) like web search and calculators to solve multi-step problems via ReAct.',
+    youtube: 'https://www.youtube.com/watch?v=aywZrzNaKjs'
+  },
+  {
+    id: 'ai_lora',
+    title: '13. Fine-tuning & LoRA',
+    description: 'Training foundational models on custom tasks (Instruct-tuning) without massive compute. Understand Parameter-Efficient Fine-Tuning (PEFT) techniques like LoRA and Quantization (QLoRA).',
+    youtube: 'https://www.youtube.com/watch?v=eC6Hd1hFvos'
+  },
+  {
+    id: 'ai_mlops',
+    title: '14. MLOps & LLM Deployment',
+    description: 'Serving large open-source models (Llama 3/Mistral) locally using vLLM/Ollama. Grasp PagedAttention, continuous batching, HuggingFace Inference Endpoints, and basic GPU memory calculation.',
+    youtube: 'https://www.youtube.com/watch?v=_S0N4wAd580'
+  }
 ];
 
 export const SYSTEM_DESIGN_CASES = [
