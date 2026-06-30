@@ -19,6 +19,8 @@ import {
   getPhaseMeta,
   minutesToClock,
   AI_ENGINEER_SKILLS,
+  INTERVIEW_ROUNDS,
+  COMPANY_PLAYBOOK,
 } from './data';
 import { useProgressStore } from './useProgressStore';
 
@@ -465,26 +467,69 @@ function App() {
 
     if (activeView === 'ai') {
       return (
-        <section className="panel stack">
-          <div className="panel-head">
-            <h3>AI Engineer One-Shot Learning</h3>
-            <p>High-yield concepts to revise for ML/AI roles.</p>
-          </div>
-          <div className="ai-grid">
-            {AI_ENGINEER_SKILLS.map((skill) => (
-              <article key={skill.id} className="ai-card">
-                <div className="ai-card-header">
-                  <h4>{skill.title}</h4>
-                </div>
-                <p>{skill.description}</p>
-                {skill.youtube && (
-                  <a href={skill.youtube} target="_blank" rel="noreferrer" className="youtube-link mt-2">
-                    ► Watch Tutorial
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
+        <section className="stack">
+          <section className="panel stack">
+            <div className="panel-head">
+              <h3>AI Engineer Stack Map</h3>
+              <p>High-yield concepts to revise for AI engineering internship roles.</p>
+            </div>
+            <div className="ai-grid">
+              {AI_ENGINEER_SKILLS.map((skill) => (
+                <article key={skill.id} className="ai-card">
+                  <div className="ai-card-header">
+                    <h4>{skill.title}</h4>
+                  </div>
+                  <p>{skill.description}</p>
+                  {skill.youtube && (
+                    <a href={skill.youtube} target="_blank" rel="noreferrer" className="youtube-link mt-2">
+                      ► Watch Tutorial
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="panel stack">
+            <div className="panel-head">
+              <h3>Internship Interview Rounds</h3>
+              <p>Prepare every round type instead of guessing what comes next.</p>
+            </div>
+            <div className="round-grid">
+              {INTERVIEW_ROUNDS.map((round) => (
+                <article key={round.title} className="round-card">
+                  <p className="eyebrow">{round.focus}</p>
+                  <h4>{round.title}</h4>
+                  <ul>
+                    {round.checklist.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="panel stack">
+            <div className="panel-head">
+              <h3>Product + Startup Playbook</h3>
+              <p>Use both tracks so you are ready for structured interviews and practical build rounds.</p>
+            </div>
+            <div className="playbook-grid">
+              {COMPANY_PLAYBOOK.map((track) => (
+                <article key={track.title} className="playbook-card">
+                  <p className="eyebrow">{track.focus}</p>
+                  <h4>{track.title}</h4>
+                  <p>{track.proof}</p>
+                  <ul>
+                    {track.checklist.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
         </section>
       );
     }

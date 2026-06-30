@@ -1,29 +1,30 @@
 export const DAY_COUNT = 60;
 
 export const PLAN_META = {
-  title: '20 LPA Battle Plan',
-  subtitle: 'Your Placement Domination Roadmap',
-  summary: 'Python + AI/Backend focus. Daily tasks, revision, and interview prep made simple so you always know what to do next.',
+  title: 'AI Internship 60-Day Sprint',
+  subtitle: 'Crack AI Engineering Internship Rounds',
+  summary: 'Python, DSA, SQL, ML, Deep Learning, GenAI, backend, MLOps, projects, resume, and mocks in one daily tracker.',
   stats: [
     { value: String(DAY_COUNT), label: 'Days' },
     { value: '4', label: 'Phases' },
-    { value: '20+', label: 'LPA Target' },
-    { value: '1', label: 'Language' },
+    { value: '8', label: 'Round Types' },
+    { value: '2', label: 'Projects' },
+    { value: '1', label: 'Stack' },
   ],
 };
 
 export const TARGET_ROLES = [
-  { title: 'Product Companies', role: 'SDE-1 / Python Dev', package: '20-35 LPA' },
-  { title: 'AI/ML Startups', role: 'AI Engineer', package: '18-30 LPA' },
-  { title: 'Backend + Data', role: 'Backend / Data Engineer', package: '18-28 LPA' },
-  { title: 'Big Tech Push', role: 'Software Engineer', package: '25-40 LPA' },
+  { title: 'AI Product Teams', role: 'AI Engineer Intern', package: 'LLM apps + backend' },
+  { title: 'ML Startups', role: 'ML Engineer Intern', package: 'Modeling + deployment' },
+  { title: 'GenAI Teams', role: 'RAG / Agent Intern', package: 'Embeddings + evals' },
+  { title: 'Platform Teams', role: 'Backend AI Intern', package: 'APIs + data + MLOps' },
 ];
 
 export const PHASES = [
-  { id: 1, start: 1, end: 15, name: 'Foundation Lock-In', focus: 'Arrays, strings, linked list, stack, binary search', color: '#db2777' },
-  { id: 2, start: 16, end: 35, name: 'Advanced DSA & ML Basics', focus: 'Trees, DP, SQL, Pandas, Core ML Metrics', color: '#d97706' },
-  { id: 3, start: 36, end: 50, name: 'System Design & AI Project', focus: 'RAG, LangChain, and one strong AI/LLM deployment', color: '#059669' },
-  { id: 4, start: 51, end: 60, name: 'Mock + Interview Finish', focus: 'Mocks, revision, ML resumes, Deep Learning prep', color: '#2563eb' },
+  { id: 1, start: 1, end: 15, name: 'Coding + Python Base', focus: 'Python, Git, DSA patterns, SQL basics, API thinking', color: '#db2777' },
+  { id: 2, start: 16, end: 35, name: 'ML + Deep Learning Core', focus: 'NumPy, Pandas, scikit-learn, PyTorch, metrics, NLP/CV basics', color: '#d97706' },
+  { id: 3, start: 36, end: 50, name: 'GenAI + Backend Build', focus: 'LLMs, RAG, agents, FastAPI, vector DBs, Docker, deployment', color: '#059669' },
+  { id: 4, start: 51, end: 60, name: 'Rounds + Offer Finish', focus: 'OA, DSA, ML theory, project deep dives, HR, applications, mocks', color: '#2563eb' },
 ];
 
 export const ROADMAP_WEEKS = [
@@ -32,13 +33,14 @@ export const ROADMAP_WEEKS = [
     label: 'Week 1',
     days: 'Days 1-7',
     phaseId: 1,
-    title: 'Arrays, Strings & Hashing',
+    title: 'Python, Git, Arrays, Strings & Hashing',
     bullets: [
+      'Python syntax, OOP, venv, pip, Git/GitHub workflow',
       'Two Sum, Contains Duplicate, Valid Anagram',
       'Best Time to Buy/Sell Stock',
       'Product of Array Except Self',
       'Longest Substring Without Repeating Characters',
-      'Daily: 3 problems + 1 re-solve',
+      'Daily: 3 DSA problems + 1 Python drill + mistake note',
     ],
   },
   {
@@ -46,13 +48,14 @@ export const ROADMAP_WEEKS = [
     label: 'Week 2',
     days: 'Days 8-15',
     phaseId: 1,
-    title: 'Two Pointers, Linked List, Stack, Binary Search',
+    title: 'DSA Patterns, SQL & API Basics',
     bullets: [
       'Valid Palindrome, 3Sum, Container With Most Water',
       'Reverse Linked List, Linked List Cycle, Merge Lists',
       'Valid Parentheses, Daily Temperatures',
       'Search Rotated Array, Find Minimum in Rotated Array',
-      'Weekend: re-solve all weak problems',
+      'SQL joins, GROUP BY, subqueries, REST API basics',
+      'Weekend: mini FastAPI endpoint + re-solve weak problems',
     ],
   },
   {
@@ -60,12 +63,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 3',
     days: 'Days 16-21',
     phaseId: 2,
-    title: 'Trees + Graph Basics',
+    title: 'ML Math, EDA & Classical Models',
     bullets: [
-      'Invert Tree, Max Depth, Diameter',
-      'Level Order Traversal, Validate BST, LCA',
-      'Number of Islands, Clone Graph, Course Schedule',
-      'Explain DFS vs BFS out loud',
+      'NumPy arrays, Pandas cleaning, visualization',
+      'Linear/logistic regression, decision trees, random forest',
+      'Train/test split, cross-validation, leakage, overfitting',
+      'Metrics: accuracy, precision, recall, F1, ROC-AUC, RMSE',
     ],
   },
   {
@@ -73,12 +76,14 @@ export const ROADMAP_WEEKS = [
     label: 'Week 4',
     days: 'Days 22-28',
     phaseId: 2,
-    title: 'Dynamic Programming',
+    title: 'Trees, Graphs, DP & ML Interview Theory',
     bullets: [
+      'Invert Tree, Validate BST, LCA, Number of Islands',
+      'Clone Graph, Course Schedule, DFS/BFS explanations',
       'Climbing Stairs, House Robber, Coin Change',
       'Word Break, Jump Game, Unique Paths',
-      'Longest Common Subsequence, Edit Distance',
-      'Practice top-down and bottom-up',
+      'Bias-variance, regularization, feature engineering',
+      'Practice top-down and bottom-up DP',
     ],
   },
   {
@@ -86,12 +91,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 5',
     days: 'Days 29-35',
     phaseId: 2,
-    title: 'SQL, CS & Data Analysis',
+    title: 'Deep Learning, NLP & Computer Vision',
     bullets: [
-      'SQL Joins, group by, window functions',
-      'OS/DBMS theory (ACID, Normalization)',
-      'Pandas/NumPy data cleaning & EDA',
-      'Intro to ML metrics (Precision, Recall, F1)',
+      'PyTorch tensors, datasets, dataloaders, training loop',
+      'MLP, backprop, activation, optimizers, dropout, batch norm',
+      'CNN basics for vision, RNN/LSTM basics for sequence data',
+      'Transformers: attention, embeddings, encoder vs decoder',
     ],
   },
   {
@@ -99,12 +104,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 6',
     days: 'Days 36-42',
     phaseId: 3,
-    title: 'Design & ML Architecture',
+    title: 'LLMs, RAG, Agents & AI System Design',
     bullets: [
-      'URL Shortener, Chat System, Rate Limiter',
-      'RAG pipeline principles (Embeddings, Pinecone)',
-      'Prompt Engineering constraints & CoT',
-      'One design/ML explanation every day',
+      'Prompting, structured outputs, tool/function calling',
+      'Embeddings, chunking, retrieval, reranking, vector DBs',
+      'RAG evaluation: faithfulness, recall, latency, cost',
+      'Design AI chatbot, semantic search, resume screener, agent',
     ],
   },
   {
@@ -112,12 +117,12 @@ export const ROADMAP_WEEKS = [
     label: 'Week 7',
     days: 'Days 43-50',
     phaseId: 3,
-    title: 'Build the AI/Backend Project',
+    title: 'Build and Deploy Internship Projects',
     bullets: [
-      'One strong AI or Backend project',
-      'FastAPI + LangChain + Vector DB target',
-      'Model integration (HuggingFace / OpenAI)',
-      'Deploy and prepare demo video',
+      'Project 1: RAG assistant with FastAPI + vector DB + evals',
+      'Project 2: ML pipeline or AI agent with clean API',
+      'Docker, env vars, logging, tests, README, demo video',
+      'Deploy on Render/Railway/HF Spaces/Vercel as suitable',
     ],
   },
   {
@@ -125,13 +130,13 @@ export const ROADMAP_WEEKS = [
     label: 'Week 8',
     days: 'Days 51-60',
     phaseId: 4,
-    title: 'Mock Interviews + ML Resume Finish',
+    title: 'All Interview Rounds + Application Push',
     bullets: [
-      'Timed mock interviews',
+      'OA: DSA + Python + SQL timed sets',
+      'Technical: ML/DL/LLM theory and project deep dives',
+      'System design: RAG, rate limiter, chat, scalable APIs',
       'Re-solve mistake notebook problems',
-      'Revise Deep Learning (CNNs, RNNs, Backprop)',
-      'Resume updates, STAR stories, specific AI metrics',
-      'LinkedIn and application push',
+      'Resume, GitHub, LinkedIn, STAR stories, referrals',
     ],
   },
 ];
@@ -182,8 +187,8 @@ export const TIMETABLE = [
     start: 555,
     end: 600,
     tasks: [
-      'Do 1 small Python or SQL drill',
-      'Focus on syntax and speed',
+      'Do 1 small Python, SQL, NumPy, or Pandas drill',
+      'Focus on clean syntax and interview speed',
     ],
   },
   {
@@ -191,8 +196,8 @@ export const TIMETABLE = [
     start: 600,
     end: 750,
     tasks: [
-      'Project reading, notes cleanup, or applications',
-      'Keep this block light, not heavy problem solving',
+      'AI stack reading, notes cleanup, or applications',
+      'Keep this block light: docs, resume, GitHub, referrals',
     ],
   },
   {
@@ -218,8 +223,8 @@ export const TIMETABLE = [
     start: 855,
     end: 960,
     tasks: [
-      'Work on project docs, resume bullets, or applications',
-      'Keep energy for the evening DSA block',
+      'Work on AI project docs, README, demo notes, or applications',
+      'Keep energy for evening coding and mock practice',
     ],
   },
   {
@@ -246,9 +251,9 @@ export const TIMETABLE = [
     start: 1140,
     end: 1230,
     tasks: [
-      'Phase 3: build project feature',
-      'Other phases: design or revision session',
-      'Write 3 useful takeaways',
+      'Phase 3: build or deploy one AI project feature',
+      'Other phases: ML/LLM theory, design, or revision session',
+      'Write 3 interview-ready takeaways',
     ],
   },
   {
@@ -431,8 +436,8 @@ export const CSE_QUESTIONS = [
 export const AI_ENGINEER_SKILLS = [
   {
     id: 'ai_python',
-    title: '1. Python for AI & Data Science ',
-    description: 'Master Numpy for fast vector/matrix operations and Pandas for DataFrames. Learn to write clean, vectorized code instead of pure Python loops.',
+    title: '1. Python, Git & Backend Basics',
+    description: 'Python OOP, typing, virtual environments, Git/GitHub, REST APIs, FastAPI, auth basics, environment variables, logging, and clean project structure.',
     youtube: 'https://www.youtube.com/watch?v=r-uOLxNrNk8'
   },
   {
@@ -443,8 +448,8 @@ export const AI_ENGINEER_SKILLS = [
   },
   {
     id: 'ai_data',
-    title: '3. Exploratory Data Analysis (EDA)',
-    description: 'Data cleaning, handling missing values, encoding categoricals, standard/min-max scaling, and visualization using Matplotlib/Seaborn. Learn to extract meaning from datasets.',
+    title: '3. Data Stack: NumPy, Pandas, SQL & EDA',
+    description: 'Vectorized NumPy, Pandas joins/grouping, missing values, encoding, scaling, Matplotlib/Seaborn, SQL joins, windows, CTEs, and clean data storytelling.',
     youtube: 'https://www.youtube.com/watch?v=a9UrKTVEeZA'
   },
   {
@@ -455,14 +460,14 @@ export const AI_ENGINEER_SKILLS = [
   },
   {
     id: 'ai_ml_2',
-    title: '5. Trees, Ensembles & Unsupervised ML',
-    description: 'Decision Trees, Random Forests, and powerful Gradient Boosting algorithms like XGBoost/LightGBM. For unsupervised: K-Means clustering and PCA (Dimensionality Reduction).',
+    title: '5. Trees, Ensembles, Unsupervised ML & Feature Work',
+    description: 'Decision Trees, Random Forests, XGBoost/LightGBM, K-Means, PCA, feature engineering, leakage prevention, validation strategy, and model interpretation.',
     youtube: 'https://www.youtube.com/watch?v=O2L2Uv9pdDA'
   },
   {
     id: 'ai_dl_1',
-    title: '6. Deep Learning Foundations',
-    description: 'Multilayer Perceptrons (MLPs), Forward vs Backpropagation, Activation Functions (ReLU, Softmax), and advanced optimization methods like Adam & RMSprop.',
+    title: '6. PyTorch & Deep Learning Foundations',
+    description: 'Tensors, autograd, datasets, dataloaders, training loops, MLPs, backpropagation, ReLU/Softmax, loss functions, Adam, regularization, and GPU basics.',
     youtube: 'https://www.youtube.com/watch?v=aircAruvnKk'
   },
   {
@@ -485,20 +490,20 @@ export const AI_ENGINEER_SKILLS = [
   },
   {
     id: 'ai_prompt',
-    title: '10. Advanced Prompt Engineering',
-    description: 'Master Few-Shot Prompting, Chain-of-Thought (CoT) reasoning, System Prompts, and structural output constraints (JSON/Pydantic) to force reliable LLM behaviors.',
+    title: '10. Prompting, Tool Calling & Structured Outputs',
+    description: 'System prompts, few-shot examples, JSON/Pydantic outputs, function calling, guardrails, prompt evaluation, latency/cost tradeoffs, and failure-case testing.',
     youtube: 'https://www.youtube.com/watch?v=dOxUroR57xs'
   },
   {
     id: 'ai_rag',
     title: '11. RAG (Retrieval-Augmented Generation)',
-    description: 'Solve LLM hallucinations by building RAG pipelines: Generating dense text Embeddings, vector databases (Pinecone/Milvus), cosine similarity search, and dynamic context injection.',
+    description: 'Build RAG pipelines with chunking, embeddings, vector databases, metadata filters, reranking, prompt assembly, citations, cache, evaluation, and monitoring.',
     youtube: 'https://www.youtube.com/watch?v=T-D1OfcDW1M'
   },
   {
     id: 'ai_langchain',
-    title: '12. LangChain & AI Agents',
-    description: 'Orchestrating complex workflows using LangChain/LlamaIndex. Building dynamic AI Agents that use function calling (tools) like web search and calculators to solve multi-step problems via ReAct.',
+    title: '12. LangChain, LlamaIndex & AI Agents',
+    description: 'Orchestrate workflows with LangChain/LlamaIndex, build agent tools, memory, retrieval, ReAct-style loops, safety limits, and deterministic fallback paths.',
     youtube: 'https://www.youtube.com/watch?v=aywZrzNaKjs'
   },
   {
@@ -510,9 +515,88 @@ export const AI_ENGINEER_SKILLS = [
   {
     id: 'ai_mlops',
     title: '14. MLOps & LLM Deployment',
-    description: 'Serving large open-source models (Llama 3/Mistral) locally using vLLM/Ollama. Grasp PagedAttention, continuous batching, HuggingFace Inference Endpoints, and basic GPU memory calculation.',
+    description: 'FastAPI serving, Docker, CI basics, model registry ideas, batch/online inference, Hugging Face Spaces, vLLM/Ollama, monitoring, rollback, and GPU memory basics.',
     youtube: 'https://www.youtube.com/watch?v=_S0N4wAd580'
   }
+];
+
+export const INTERVIEW_ROUNDS = [
+  {
+    title: '1. Resume Shortlist',
+    focus: 'ATS clarity, GitHub proof, project metrics',
+    checklist: ['1-page resume', 'AI keywords matched to JD', 'Pinned GitHub repos', 'Demo links and README screenshots'],
+  },
+  {
+    title: '2. Online Assessment',
+    focus: 'DSA, Python, SQL, aptitude',
+    checklist: ['Arrays/strings/hashmaps', 'Binary search and stacks', 'SQL joins/windows', 'Timed 60-90 minute sets'],
+  },
+  {
+    title: '3. Python / Data Coding',
+    focus: 'Clean code under time pressure',
+    checklist: ['Pandas transformation task', 'API or file parsing task', 'Edge cases and tests', 'Explain complexity'],
+  },
+  {
+    title: '4. ML Theory',
+    focus: 'Classical ML, metrics, validation',
+    checklist: ['Bias-variance', 'Overfitting control', 'Metric choice', 'Leakage and cross-validation'],
+  },
+  {
+    title: '5. Deep Learning / LLM Theory',
+    focus: 'PyTorch, transformers, GenAI basics',
+    checklist: ['Backprop and optimizers', 'CNN/RNN/Transformer basics', 'Attention and embeddings', 'Fine-tuning vs RAG'],
+  },
+  {
+    title: '6. Project Deep Dive',
+    focus: 'Architecture, decisions, tradeoffs',
+    checklist: ['Problem statement', 'Data/model choices', 'Failure cases', 'Latency, cost, evals, deployment'],
+  },
+  {
+    title: '7. AI System Design',
+    focus: 'RAG apps and scalable APIs',
+    checklist: ['Chunking/retrieval/reranking', 'Caching and rate limits', 'Observability', 'Privacy and safety'],
+  },
+  {
+    title: '8. HR / Managerial',
+    focus: 'Communication, ownership, learning speed',
+    checklist: ['Tell me about yourself', 'Why AI engineering', 'STAR stories', 'Internship availability and follow-up'],
+  },
+];
+
+export const COMPANY_PLAYBOOK = [
+  {
+    title: 'Product-Based Companies',
+    focus: 'Structured rounds and strong fundamentals',
+    proof: 'Clean LeetCode history, SQL speed, CS basics, project depth, and clear tradeoffs.',
+    checklist: [
+      'OA: 2 DSA + 1 SQL in 75-90 minutes',
+      'Technical: Python, DSA, SQL, OS/DBMS/CN basics',
+      'AI round: ML metrics, validation, transformers, RAG vs fine-tuning',
+      'Design round: API, cache, database, rate limit, RAG architecture',
+    ],
+  },
+  {
+    title: 'AI Startups',
+    focus: 'Can you build, debug, and ship fast?',
+    proof: 'Live deployed AI app, clean repo, eval examples, latency/cost notes, and practical API skills.',
+    checklist: [
+      'Take-home: build a feature or notebook in 24-72 hours',
+      'Pairing: FastAPI endpoint, Pandas task, prompt/RAG debugging',
+      'Project review: explain failures, data choices, evals, and deployment',
+      'Founder/manager round: ownership, speed, curiosity, product sense',
+    ],
+  },
+  {
+    title: 'Application Proof Pack',
+    focus: 'Signals that make recruiters say yes',
+    proof: 'Resume, GitHub, LinkedIn, demos, and interview stories must tell the same AI-engineer story.',
+    checklist: [
+      '2 pinned repos: RAG app + ML pipeline or agent app',
+      'Each repo has README, architecture, setup, screenshots, eval table',
+      'Resume bullets include model, stack, metric, latency, or user impact',
+      'Prepare 6 STAR stories: debugging, learning, conflict, ownership, failure, speed',
+    ],
+  },
 ];
 
 export const SYSTEM_DESIGN_CASES = [
@@ -540,24 +624,36 @@ export const SYSTEM_DESIGN_CASES = [
     prompt: 'Design a social feed that stays fast at scale.',
     checklist: ['Push vs pull', 'Ranking and caching', 'Feed storage'],
   },
+  {
+    id: 'sd5',
+    title: 'RAG Chatbot',
+    prompt: 'Design a RAG chatbot over company documents with citations and low hallucination.',
+    checklist: ['Chunking and embeddings', 'Vector search + rerank', 'Prompt assembly and evals'],
+  },
+  {
+    id: 'sd6',
+    title: 'ML Inference API',
+    prompt: 'Design an ML inference service that handles retries, monitoring, and version rollout.',
+    checklist: ['FastAPI serving path', 'Batching and queueing', 'Metrics, logs, rollback'],
+  },
 ];
 
 export const TOOLKIT = [
-  { title: 'DSA', items: ['NeetCode 150', 'Striver SDE Sheet', 'LeetCode (Python)', 'HackerRank'] },
-  { title: 'SQL', items: ['LeetCode SQL 50', 'Mode Analytics', 'SQLZoo', 'StrataScratch'] },
-  { title: 'System Design', items: ['ByteByteGo', 'Gaurav Sen', 'System Design Primer'] },
-  { title: 'Mocks', items: ['Pramp', 'Interviewing.io', 'Friends', 'Record yourself'] },
-  { title: 'Python Depth', items: ['Real Python', 'Fluent Python', 'FastAPI docs', 'Python docs'] },
-  { title: 'CS Fundamentals', items: ['InterviewBit', 'GeeksForGeeks', 'GATE Overflow', 'Neso Academy'] },
+  { title: 'Coding + OA', items: ['NeetCode 150', 'Striver SDE Sheet', 'LeetCode Python', 'LeetCode SQL 50'] },
+  { title: 'Python + Backend', items: ['Python docs', 'FastAPI docs', 'Pydantic', 'pytest', 'Postman'] },
+  { title: 'Data + ML', items: ['NumPy', 'Pandas', 'scikit-learn', 'Matplotlib/Seaborn', 'Kaggle notebooks'] },
+  { title: 'Deep Learning', items: ['PyTorch', 'Hugging Face Transformers', 'Weights & Biases', 'CUDA basics'] },
+  { title: 'GenAI Stack', items: ['OpenAI / HF APIs', 'LangChain', 'LlamaIndex', 'Chroma/Pinecone/FAISS', 'RAGAS/DeepEval'] },
+  { title: 'Deployment + Mocks', items: ['Docker', 'Render/Railway/HF Spaces', 'GitHub Actions basics', 'Pramp', 'Interviewing.io'] },
 ];
 
 export const IRON_RULES = [
   { id: 'r1', icon: 'PY', title: 'Python only', text: 'Do every problem in Python. Keep your edge clear.' },
   { id: 'r2', icon: '25', title: '25-minute struggle', text: 'Hints only after 25 minutes of honest effort.' },
   { id: 'r3', icon: '3X', title: 'Re-solve', text: 'Solve again until the pattern feels automatic.' },
-  { id: 'r4', icon: 'NO', title: 'No tutorial hopping', text: 'Follow the current phase instead of random content.' },
-  { id: 'r5', icon: 'NB', title: 'Notebook matters', text: 'Every mistake gets logged and reviewed.' },
-  { id: 'r6', icon: 'SP', title: 'Speak it out loud', text: 'If you cannot explain it, revise it again.' },
+  { id: 'r4', icon: 'JD', title: 'Match real JDs', text: 'Every project and resume bullet must map to internship job descriptions.' },
+  { id: 'r5', icon: 'EV', title: 'Evaluate everything', text: 'Every AI project needs metrics, examples, failure cases, and tradeoffs.' },
+  { id: 'r6', icon: 'SP', title: 'Speak it out loud', text: 'If you cannot explain it like an interview answer, revise it again.' },
 ];
 
 const dsaTracks = {
@@ -615,25 +711,33 @@ export const DAY_PLAN = Array.from({ length: DAY_COUNT }, (_, index) => {
   const coreSubjectId = CSE_QUESTIONS.find((item) => item.id === coreQuestionId)?.subjectId ?? 'os';
   const systemCaseId = systemRotation[index % systemRotation.length];
 
-  let mission = `${phase.name}: solve 3 Python-first problems, revise 1 concept, and close the day with notebook review.`;
-  let special = 'Stay inside the plan. No random topic switching.';
+  let mission = `${phase.name}: solve 3 Python-first problems, revise 1 AI concept, and close the day with notebook review.`;
+  let special = 'Stay inside the internship plan. Connect every task to a round: OA, ML theory, project, design, or HR.';
 
   if (dayType === 'review') {
-    mission = 'Review day: re-solve weak problems and clean up mistakes.';
-    special = 'No new content today. Re-solve and revise only.';
+    mission = 'Review day: re-solve weak problems, revise AI notes, and clean up mistakes.';
+    special = 'No new content today. Re-solve, revise, and improve your project or resume proof.';
   }
 
   if (dayType === 'mock') {
-    mission = 'Mock day: timed practice, speaking clarity, and fast revision.';
-    special = 'Run a mock, review mistakes, and say each answer out loud.';
+    mission = 'Mock day: timed OA practice, AI theory recall, project explanation, and speaking clarity.';
+    special = 'Run one mock round, review mistakes, and say each answer out loud.';
+  }
+
+  if (day >= 16 && day <= 35) {
+    special = 'AI core phase. Pair coding practice with ML/DL theory and one notebook experiment.';
+  }
+
+  if (day >= 36 && day <= 42) {
+    special = 'GenAI phase. Explain RAG, embeddings, evaluation, latency, cost, and safety like an interviewer is listening.';
   }
 
   if (day >= 43 && day <= 50) {
-    special = 'Project week. Ship one backend project with clean README and deployment.';
+    special = 'Project week. Ship AI features with FastAPI, vector DB or ML pipeline, README, tests, and deployment.';
   }
 
   if (day >= 51) {
-    special = 'Finish strong with mocks, resume polish, HR stories, and targeted applications.';
+    special = 'Finish strong with OA mocks, ML/LLM mocks, project deep dives, HR stories, referrals, and targeted applications.';
   }
 
   return {
