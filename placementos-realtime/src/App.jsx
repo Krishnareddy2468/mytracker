@@ -21,18 +21,25 @@ import {
   AI_ENGINEER_SKILLS,
   INTERVIEW_ROUNDS,
   COMPANY_PLAYBOOK,
+  PYTHON_CURRICULUM,
+  PYTHON_QA,
+  PROJECTS,
 } from './data';
 import { useProgressStore } from './useProgressStore';
 
 const VIEWS = [
   { id: 'daily', label: 'Daily Plan' },
   { id: 'roadmap', label: 'Roadmap' },
+  { id: 'python', label: 'Python Mastery' },
   { id: 'core', label: 'Core + SQL' },
   { id: 'problems', label: 'Problem Bank' },
+  { id: 'projects', label: 'Projects' },
   { id: 'toolkit', label: 'Toolkit' },
   { id: 'grid', label: '60-Day Grid' },
   { id: 'ai', label: 'AI Engineer' },
 ];
+
+const PY_TOPICS = ['all', 'Core', 'OOP', 'Advanced', 'Data'];
 
 const DAILY_LABELS = ['Pick 1', 'Pick 2', 'Pick 3'];
 
@@ -40,6 +47,8 @@ function App() {
   const [activeView, setActiveView] = useState('daily');
   const [problemFilter, setProblemFilter] = useState('all');
   const [problemSearch, setProblemSearch] = useState('');
+  const [pyTopic, setPyTopic] = useState('all');
+  const [pySearch, setPySearch] = useState('');
   const [liveNow, setLiveNow] = useState(new Date());
 
   const {
@@ -136,6 +145,14 @@ function App() {
   const revisedTheoryCount = CSE_QUESTIONS.filter((item) => progress.solvedProblems[item.id]).length;
   const designDoneCount = SYSTEM_DESIGN_CASES.filter((item) => progress.solvedProblems[`system:${item.id}`]).length;
   const doneDays = Object.keys(progress.completedDays).length;
+  const pyChapterDone = PYTHON_CURRICULUM.filter((item) => progress.solvedProblems[item.id]).length;
+  const pyQADone = PYTHON_QA.filter((item) => progress.solvedProblems[item.id]).length;
+  const projectDone = PROJECTS.filter((item) => progress.solvedProblems[item.id]).length;
+  const visiblePyQA = useMemo(() => PYTHON_QA.filter((item) => {
+    const matchesTopic = pyTopic === 'all' ? true : item.topic === pyTopic;
+    const matchesSearch = item.question.toLowerCase().includes(pySearch.toLowerCase());
+    return matchesTopic && matchesSearch;
+  }), [pyTopic, pySearch]);
 
   const renderDailyCards = (items, style = '') => (
     <div className={`pick-grid ${style}`.trim()}>
@@ -228,6 +245,136 @@ function App() {
               ))}
             </div>
           </section>
+        </section>
+      );
+    }
+
+    if (activeView === 'python') {
+      return (
+        <section className="stack">
+          <section className="panel stack">
+            <div className="panel-head">
+              <h3>Python Curriculum</h3>
+              <p>{pyChapterDone}/{PYTHON_CURRICULUM.length} chapters done · full Complete Python Notes path</p>
+            </div>
+            <div className="roadmap-grid">
+              {PYTHON_CURRICULUM.map((ch) => {
+                const done = Boolean(progress.solvedProblems[ch.id]);
+                return (
+                  <article key={ch.id} className={`roadmap-card ${done ? 'done' : ''}`}>
+                    <div className="list-meta-row">
+                      <div>
+                        <p className="eyebrow">Chapter {ch.chapter} · {ch.days}</p>
+                        <h4>{ch.title}</h4>
+                      </div>
+                      <button className={`check ${done ? 'done' : ''}`} onClick={() => toggleProblem(ch.id)}>
+                        {done ? '✓' : ''}
+                      </button>
+                    </div>
+                    <ul>
+                      {ch.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="panel stack">
+            <div className="panel-head">
+              <h3>Python Interview Q&amp;A</h3>
+              <p>{pyQADone}/{PYTHON_QA.length} answers revised · {visiblePyQA.length} shown</p>
+            </div>
+            <div className="problem-controls">
+              <input
+                className="problem-search"
+                value={pySearch}
+                onChange={(event) => setPySearch(event.target.value)}
+                placeholder="Search Python questions..."
+              />
+              <select className="problem-filter" value={pyTopic} onChange={(event) => setPyTopic(event.target.value)}>
+                {PY_TOPICS.map((topic) => (
+                  <option key={topic} value={topic}>{topic === 'all' ? 'All Topics' : topic}</option>
+                ))}
+              </select>
+            </div>
+            <ul className="problem-list">
+              {visiblePyQA.map((item) => {
+                const done = Boolean(progress.solvedProblems[item.id]);
+                return (
+                  <li key={item.id} className="today-focus-item">
+                    <button className={`check ${done ? 'done' : ''}`} onClick={() => toggleProblem(item.id)}>
+                      {done ? '✓' : ''}
+                    </button>
+                    <div className="question-content">
+                      <div className="list-meta-row">
+                        <strong>{item.question}</strong>
+                        <span className="focus-pill subtle">{item.topic} · {item.level}</span>
+                      </div>
+                      <div className="answer-box">
+                        <p>{item.answer}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </section>
+      );
+    }
+
+    if (activeView === 'projects') {
+      const buildCount = PROJECTS.filter((proj) => proj.tier === 'Build').length;
+      return (
+        <section className="panel stack">
+          <div className="panel-head">
+            <h3>AI Engineering Projects</h3>
+            <p>{projectDone}/{PROJECTS.length} done · curated from the BASWE 15-project guide</p>
+          </div>
+          <article className="focus-card accent-a">
+            <div className="focus-head">
+              <span className="focus-label">Strategy</span>
+              <span className="focus-pill">Build {buildCount}, not 15</span>
+            </div>
+            <p>The guide&apos;s own rule: two deep, polished projects beat five shallow ones. Build the {buildCount} marked <strong>Build</strong> first (each ~2 weeks); add a <strong>Stretch</strong> pick only if time allows. One week per project only covers the MVP (phases 1-3) — the polish phases are what make it portfolio-grade.</p>
+          </article>
+          <div className="playbook-grid">
+            {PROJECTS.map((proj) => {
+              const done = Boolean(progress.solvedProblems[proj.id]);
+              return (
+                <article key={proj.id} className={`playbook-card ${done ? 'done' : ''}`}>
+                  <div className="list-meta-row">
+                    <p className="eyebrow">BASWE #{proj.num} · {proj.effort}</p>
+                    <button className={`check ${done ? 'done' : ''}`} onClick={() => toggleProblem(proj.id)}>
+                      {done ? '✓' : ''}
+                    </button>
+                  </div>
+                  <div className="list-meta-row">
+                    <h4>{proj.title}</h4>
+                    <span className={`focus-pill ${proj.tier === 'Build' ? '' : 'subtle'}`}>{proj.tier}</span>
+                  </div>
+                  <p className="subject-angle">{proj.stack}</p>
+                  <p>{proj.build}</p>
+                  <div className="answer-box">
+                    <p><strong>Why it lands:</strong> {proj.whyItLands}</p>
+                  </div>
+                  <p className="eyebrow">Build plan</p>
+                  <ul>
+                    {proj.phases.map((phase) => (
+                      <li key={phase}>{phase}</li>
+                    ))}
+                  </ul>
+                  <p className="subject-angle"><strong>Headline metric:</strong> {proj.proof}</p>
+                  <div className="answer-box">
+                    <p><strong>Interview:</strong> {proj.talkingPoint}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </section>
       );
     }
@@ -341,13 +488,23 @@ function App() {
               <option value="all">All Topics</option>
               <option value="python">Python</option>
               <option value="array">Array</option>
+              <option value="two-pointers">Two Pointers</option>
+              <option value="sliding-window">Sliding Window</option>
               <option value="string">String</option>
               <option value="linked-list">Linked List</option>
               <option value="stack">Stack</option>
               <option value="binary-search">Binary Search</option>
+              <option value="heap">Heap</option>
               <option value="tree">Tree</option>
               <option value="graph">Graph</option>
+              <option value="backtracking">Backtracking</option>
               <option value="dp">DP</option>
+              <option value="greedy">Greedy</option>
+              <option value="intervals">Intervals</option>
+              <option value="matrix">Matrix</option>
+              <option value="trie">Trie</option>
+              <option value="bit">Bit Manipulation</option>
+              <option value="service-round">Service Round</option>
             </select>
           </div>
           <div className="bank-grid">

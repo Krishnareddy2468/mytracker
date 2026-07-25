@@ -8,8 +8,8 @@ export const PLAN_META = {
     { value: String(DAY_COUNT), label: 'Days' },
     { value: '4', label: 'Phases' },
     { value: '8', label: 'Round Types' },
-    { value: '2', label: 'Projects' },
-    { value: '1', label: 'Stack' },
+    { value: '6', label: 'Projects' },
+    { value: '57', label: 'Python Q&A' },
   ],
 };
 
@@ -357,6 +357,107 @@ export const PROBLEMS = {
   dp6: makeProblem('dp6', 'Unique Paths', 'dp', 'medium', 62),
   dp7: makeProblem('dp7', 'Longest Common Subsequence', 'dp', 'medium', 1143),
   dp8: makeProblem('dp8', 'Edit Distance', 'dp', 'hard', 72),
+  dp9: makeProblem('dp9', 'Longest Increasing Subsequence', 'dp', 'medium', 300),
+  dp10: makeProblem('dp10', 'Maximum Product Subarray', 'dp', 'medium', 152),
+  dp11: makeProblem('dp11', 'Decode Ways', 'dp', 'medium', 91),
+  dp12: makeProblem('dp12', 'Partition Equal Subset Sum', 'dp', 'medium', 416),
+  dp13: makeProblem('dp13', 'House Robber II', 'dp', 'medium', 213),
+
+  // Two pointers + sliding window
+  a10: makeProblem('a10', 'Two Sum II - Sorted Array', 'two-pointers', 'medium', 167),
+  a11: makeProblem('a11', 'Trapping Rain Water', 'two-pointers', 'hard', 42),
+  sw1: makeProblem('sw1', 'Permutation in String', 'sliding-window', 'medium', 567),
+  sw2: makeProblem('sw2', 'Minimum Size Subarray Sum', 'sliding-window', 'medium', 209),
+  sw3: makeProblem('sw3', 'Sliding Window Maximum', 'sliding-window', 'hard', 239),
+
+  // Stack extra
+  st5: makeProblem('st5', 'Evaluate Reverse Polish Notation', 'stack', 'medium', 150),
+  st6: makeProblem('st6', 'Generate Parentheses', 'stack', 'medium', 22),
+  st7: makeProblem('st7', 'Car Fleet', 'stack', 'medium', 853),
+
+  // Binary search extra
+  bs1: makeProblem('bs1', 'Search a 2D Matrix', 'binary-search', 'medium', 74),
+  bs2: makeProblem('bs2', 'Koko Eating Bananas', 'binary-search', 'medium', 875),
+  bs3: makeProblem('bs3', 'Median of Two Sorted Arrays', 'binary-search', 'hard', 4),
+
+  // Heap / priority queue
+  h1: makeProblem('h1', 'Kth Largest Element in Array', 'heap', 'medium', 215),
+  h2: makeProblem('h2', 'Top K Frequent Elements', 'heap', 'medium', 347),
+  h3: makeProblem('h3', 'Find Median from Data Stream', 'heap', 'hard', 295),
+  h4: makeProblem('h4', 'Merge k Sorted Lists', 'heap', 'hard', 23),
+
+  // Intervals
+  iv1: makeProblem('iv1', 'Merge Intervals', 'intervals', 'medium', 56),
+  iv2: makeProblem('iv2', 'Insert Interval', 'intervals', 'medium', 57),
+  iv3: makeProblem('iv3', 'Non-overlapping Intervals', 'intervals', 'medium', 435),
+  iv4: makeProblem('iv4', 'Meeting Rooms II', 'intervals', 'medium', 253),
+
+  // Greedy
+  g1: makeProblem('g1', 'Jump Game II', 'greedy', 'medium', 45),
+  g2: makeProblem('g2', 'Gas Station', 'greedy', 'medium', 134),
+  g3: makeProblem('g3', 'Hand of Straights', 'greedy', 'medium', 846),
+
+  // Backtracking
+  bt1: makeProblem('bt1', 'Subsets', 'backtracking', 'medium', 78),
+  bt2: makeProblem('bt2', 'Combination Sum', 'backtracking', 'medium', 39),
+  bt3: makeProblem('bt3', 'Permutations', 'backtracking', 'medium', 46),
+  bt4: makeProblem('bt4', 'Word Search', 'backtracking', 'medium', 79),
+  bt5: makeProblem('bt5', 'N-Queens', 'backtracking', 'hard', 51),
+
+  // Bit manipulation
+  bit1: makeProblem('bit1', 'Single Number', 'bit', 'easy', 136),
+  bit2: makeProblem('bit2', 'Number of 1 Bits', 'bit', 'easy', 191),
+  bit3: makeProblem('bit3', 'Counting Bits', 'bit', 'easy', 338),
+  bit4: makeProblem('bit4', 'Missing Number', 'bit', 'easy', 268),
+
+  // Matrix
+  mx1: makeProblem('mx1', 'Rotate Image', 'matrix', 'medium', 48),
+  mx2: makeProblem('mx2', 'Spiral Matrix', 'matrix', 'medium', 54),
+  mx3: makeProblem('mx3', 'Set Matrix Zeroes', 'matrix', 'medium', 73),
+
+  // Trie
+  tr1: makeProblem('tr1', 'Implement Trie (Prefix Tree)', 'trie', 'medium', 208),
+  tr2: makeProblem('tr2', 'Word Search II', 'trie', 'hard', 212),
+
+  // Trees extra
+  t10: makeProblem('t10', 'Kth Smallest Element in a BST', 'tree', 'medium', 230),
+  t11: makeProblem('t11', 'Construct Tree from Preorder & Inorder', 'tree', 'medium', 105),
+  t12: makeProblem('t12', 'Binary Tree Maximum Path Sum', 'tree', 'hard', 124),
+  t13: makeProblem('t13', 'Serialize and Deserialize Binary Tree', 'tree', 'hard', 297),
+
+  // Graphs extra
+  gr1: makeProblem('gr1', 'Pacific Atlantic Water Flow', 'graph', 'medium', 417),
+  gr2: makeProblem('gr2', 'Rotting Oranges', 'graph', 'medium', 994),
+  gr3: makeProblem('gr3', 'Word Ladder', 'graph', 'hard', 127),
+
+  // Python drills from interview docs
+  py13: makeProblem('py13', 'Memoize recursion with lru_cache', 'python', 'medium'),
+  py14: makeProblem('py14', 'Generator vs iterator countdown', 'python', 'medium'),
+  py15: makeProblem('py15', 'Decorator that takes arguments (@repeat)', 'python', 'medium'),
+  py16: makeProblem('py16', 'Logger decorator with *args/**kwargs', 'python', 'medium'),
+  py17: makeProblem('py17', 'is vs == identity check', 'python', 'easy'),
+  py18: makeProblem('py18', 'Remove duplicates keeping order', 'python', 'easy'),
+  py19: makeProblem('py19', 'Shallow copy vs deep copy', 'python', 'medium'),
+  py20: makeProblem('py20', 'Custom exception + logging', 'python', 'medium'),
+  py21: makeProblem('py21', 'Find users logging in >1/day (defaultdict)', 'python', 'medium'),
+  py22: makeProblem('py22', 'Clean messy user records', 'python', 'medium'),
+  py23: makeProblem('py23', 'Extract ERROR lines from a log file', 'python', 'easy'),
+  py24: makeProblem('py24', 'frozenset as a dictionary key', 'python', 'easy'),
+  py25: makeProblem('py25', 'Zip two lists into a dict', 'python', 'easy'),
+  py26: makeProblem('py26', 'enumerate index + value', 'python', 'easy'),
+
+  // Service-round style (TCS/Infosys/Wipro/Capgemini-style coding rounds)
+  svc1: makeProblem('svc1', 'Check Armstrong Number', 'service-round', 'easy'),
+  svc2: makeProblem('svc2', 'Check Disarium Number', 'service-round', 'easy'),
+  svc3: makeProblem('svc3', 'Check Harshad Number', 'service-round', 'easy'),
+  svc4: makeProblem('svc4', 'Check Pronic Number', 'service-round', 'easy'),
+  svc5: makeProblem('svc5', 'LCM of Two Numbers', 'service-round', 'easy'),
+  svc6: makeProblem('svc6', 'HCF (GCD) of Two Numbers', 'service-round', 'easy'),
+  svc7: makeProblem('svc7', 'Decimal to Binary/Octal/Hex', 'service-round', 'easy'),
+  svc8: makeProblem('svc8', 'Matrix Transpose', 'service-round', 'medium'),
+  svc9: makeProblem('svc9', 'Matrix Multiplication', 'service-round', 'medium'),
+  svc10: makeProblem('svc10', 'Hamming Distance Between Strings', 'service-round', 'easy'),
+  svc11: makeProblem('svc11', 'Compound Interest Calculator', 'service-round', 'easy'),
 };
 
 export const CSE_CORE_SUBJECTS = [
@@ -657,13 +758,21 @@ export const IRON_RULES = [
 ];
 
 const dsaTracks = {
-  foundation: ['a1', 'a2', 's1', 'a3', 'a4', 's3', 's2', 'a8', 'a9', 'l1', 'l2', 'l3', 's7', 'st2', 'st4', 'a6', 'a7'],
-  trees: ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'],
-  dp: ['dp1', 'dp2', 'dp3', 'dp4', 'dp5', 'dp6', 'dp7', 'dp8'],
-  mixed: ['a4', 's3', 'l5', 't4', 'dp3', 't9', 'a8', 'st2'],
+  foundation: ['a1', 'a2', 'a3', 'a4', 'a5', 's1', 's2', 's3', 'a8', 'a9', 'a11', 'sw1', 'sw2'],
+  stackSearch: ['s7', 'st1', 'st2', 'st5', 'st6', 'st7', 'st4', 'bs1', 'bs2', 'a6', 'a7'],
+  linkedHeap: ['l1', 'l2', 'l3', 'l4', 'l5', 'h1', 'h2', 'h4', 'h3'],
+  trees: ['t1', 't2', 't3', 't4', 't5', 't6', 't10', 't11', 'tr1'],
+  graphs: ['t7', 't8', 't9', 'gr1', 'gr2', 'gr3', 'bt4'],
+  backtracking: ['bt1', 'bt2', 'bt3', 'bt5', 'iv1', 'iv2', 'iv4'],
+  dp: ['dp1', 'dp2', 'dp3', 'dp4', 'dp5', 'dp7', 'dp9', 'dp10', 'dp11', 'dp12', 'dp13', 'g1', 'bit1', 'bit3'],
+  mixed: ['s5', 'a10', 'h3', 't12', 't13', 'dp8', 'bs3', 'iv3', 'mx1', 'mx2', 'tr2', 'gr3', 'bit4'],
 };
 
-const pythonRotation = ['py1', 'py2', 'py3', 'py4', 'py5', 'py6', 'py7', 'py8', 'py9', 'py10', 'py11', 'py12'];
+const pythonRotation = [
+  'py1', 'py2', 'py3', 'py4', 'py5', 'py6', 'py7', 'py8', 'py9', 'py10', 'py11', 'py12',
+  'py13', 'py14', 'py15', 'py16', 'py17', 'py18', 'py19', 'py20', 'py21', 'py22', 'py23', 'py24', 'py25', 'py26',
+  'svc1', 'svc2', 'svc3', 'svc4', 'svc5', 'svc6', 'svc7', 'svc8', 'svc9', 'svc10', 'svc11',
+];
 const coreQuestionRotation = ['cse1', 'cse2', 'cse3', 'cse4', 'cse5', 'cse6', 'cse7', 'cse8'];
 const systemRotation = SYSTEM_DESIGN_CASES.map((item) => item.id);
 
@@ -675,9 +784,13 @@ function getWeekMeta(day) {
 }
 
 function getTrackForDay(day) {
-  if (day <= 15) return dsaTracks.foundation;
-  if (day <= 23) return dsaTracks.trees;
-  if (day <= 28) return dsaTracks.dp;
+  if (day <= 8) return dsaTracks.foundation;
+  if (day <= 15) return dsaTracks.stackSearch;
+  if (day <= 22) return dsaTracks.linkedHeap;
+  if (day <= 30) return dsaTracks.trees;
+  if (day <= 37) return dsaTracks.graphs;
+  if (day <= 43) return dsaTracks.backtracking;
+  if (day <= 52) return dsaTracks.dp;
   return dsaTracks.mixed;
 }
 
@@ -818,3 +931,226 @@ export function formatDateLong(date) {
     year: 'numeric',
   });
 }
+
+// 25-chapter Python curriculum built from the Complete Python Notes.
+// Each chapter is checkable (id) so you can track what you have finished.
+export const PYTHON_CURRICULUM = [
+  { id: 'pc1', chapter: 1, title: 'Introduction to Python', days: 'Day 1', points: ['High-level, interpreted, dynamically typed', 'History: Guido van Rossum, 1991', 'Features: readable, cross-platform, huge stdlib', 'Uses: web, data, AI, automation'] },
+  { id: 'pc2', chapter: 2, title: 'Installation & Setup', days: 'Day 1', points: ['python.org install, add to PATH', 'Interpreter reads code line by line', 'IDEs: IDLE, VS Code, PyCharm', 'Create a venv per project'] },
+  { id: 'pc3', chapter: 3, title: 'Python Basics', days: 'Day 2', points: ['Keywords vs identifiers, naming rules', 'Variables are dynamically typed', 'print() and input()', 'Indentation defines blocks (4 spaces)'] },
+  { id: 'pc4', chapter: 4, title: 'Data Types', days: 'Day 2', points: ['int, float, complex, bool', 'str and NoneType', 'Type casting: int(), float(), str()', 'Mutable vs immutable'] },
+  { id: 'pc5', chapter: 5, title: 'Operators', days: 'Day 3', points: ['Arithmetic, relational, logical, assignment', 'Bitwise: & | ^ ~ << >>', 'Membership (in) and identity (is)', 'Operator precedence'] },
+  { id: 'pc6', chapter: 6, title: 'Control Flow', days: 'Day 3', points: ['if / elif / else, nested if', 'for and while loops', 'break, continue, pass', 'Loop over range and sequences'] },
+  { id: 'pc7', chapter: 7, title: 'Strings', days: 'Day 4', points: ['Indexing and slicing (incl. negative)', 'Methods: upper, lower, strip, replace, split', 'f-strings and .format()', 'Strings are immutable'] },
+  { id: 'pc8', chapter: 8, title: 'Lists', days: 'Day 5', points: ['Create, index, slice, nest', 'append, remove, index, sort', 'List comprehension with filters', 'List vs NumPy array'] },
+  { id: 'pc9', chapter: 9, title: 'Tuples', days: 'Day 6', points: ['Ordered, immutable', 'count() and index()', 'Packing and unpacking', 'Tuples can be dict keys, lists cannot'] },
+  { id: 'pc10', chapter: 10, title: 'Sets', days: 'Day 6', points: ['Unique, unordered elements', 'add, remove, union, intersection, difference', 'len() for size', 'frozenset is immutable + hashable'] },
+  { id: 'pc11', chapter: 11, title: 'Dictionaries', days: 'Day 7', points: ['Key-value pairs, mutable', 'Access by key, avoid KeyError with in', 'keys(), values(), items()', 'Nested dicts + dict comprehension'] },
+  { id: 'pc12', chapter: 12, title: 'Functions', days: 'Day 8', points: ['def, return, positional/keyword/default args', '*args and **kwargs', 'Lambda functions', 'Recursion + docstrings'] },
+  { id: 'pc13', chapter: 13, title: 'Modules & Packages', days: 'Day 9', points: ['import, from-import, as', 'Built-in vs user-defined modules', 'Packages use __init__.py', 'if __name__ == "__main__"'] },
+  { id: 'pc14', chapter: 14, title: 'File Handling', days: 'Day 10', points: ['open() modes: r, w, a, x, r+, b', 'read, write, readlines', 'with statement auto-closes files', 'CSV and text files'] },
+  { id: 'pc15', chapter: 15, title: 'Exception Handling', days: 'Day 11', points: ['Errors vs exceptions', 'try / except / else / finally', 'raise + built-in exception types', 'Custom exception classes'] },
+  { id: 'pc16', chapter: 16, title: 'Object-Oriented Programming', days: 'Days 12-13', points: ['class, object, __init__, self', 'Instance vs static vs class methods', 'Encapsulation, inheritance, abstraction', 'Method overriding + 4 pillars'] },
+  { id: 'pc17', chapter: 17, title: 'Advanced Python', days: 'Days 14-15', points: ['Iterators + generators (yield)', 'Decorators and closures', 'Shallow vs deep copy', 'Memory management + garbage collection'] },
+  { id: 'pc18', chapter: 18, title: 'Core Libraries', days: 'Day 16', points: ['math, random, datetime', 'os, sys, time', 're for regex', 'Standard library first'] },
+  { id: 'pc19', chapter: 19, title: 'Regular Expressions', days: 'Day 17', points: ['re.search, re.match, re.findall, re.sub', 'Meta characters: . ^ $ [] | + ? {}', 'Groups and raw strings', 'Email / password validation'] },
+  { id: 'pc20', chapter: 20, title: 'Python with Databases', days: 'Days 18-19', points: ['sqlite3 connect + cursor', 'CREATE TABLE, execute, commit', 'CRUD operations', 'MySQL via mysql.connector'] },
+  { id: 'pc21', chapter: 21, title: 'Automation', days: 'Days 20-21', points: ['File automation with shutil/os', 'Web automation with Selenium', 'Email automation with smtplib', 'Task scheduling with schedule'] },
+  { id: 'pc22', chapter: 22, title: 'Data Science Basics', days: 'Days 22-28', points: ['NumPy arrays + broadcasting', 'Pandas DataFrames, groupby, apply', 'Matplotlib plots', 'Seaborn statistical charts'] },
+  { id: 'pc23', chapter: 23, title: 'Web Development', days: 'Days 43-50', points: ['Flask basics + routes', 'Django intro (ORM, admin)', 'REST APIs with requests', 'JSON handling: loads / dumps'] },
+  { id: 'pc24', chapter: 24, title: 'Testing', days: 'Ongoing', points: ['unittest module + TestCase', 'assertEqual, assertTrue, assertFalse', 'assert statements for debugging', 'python -m unittest'] },
+  { id: 'pc25', chapter: 25, title: 'Interview Preparation', days: 'Days 51-60', points: ['Time complexity: O(1), O(log n), O(n), O(n^2), O(2^n)', 'Space complexity', 'OOP + common Python questions', 'GIL, decorators, memory'] },
+];
+
+// Python interview Q&A distilled from the Top-50 and Advanced (0-3 yr) sets.
+// topic: Core | OOP | Advanced | Data. Checkable via its id.
+export const PYTHON_QA = [
+  // --- Core ---
+  { id: 'pyqa1', topic: 'Core', level: 'easy', question: 'What are the main benefits of Python?', answer: 'Easy to learn and read, huge standard library, dynamically typed, cross-platform, automatic memory management, and rich built-in data types (list, set, dict). It is a multi-paradigm language (OOP, procedural, functional).' },
+  { id: 'pyqa2', topic: 'Core', level: 'easy', question: 'Is Python compiled or interpreted?', answer: 'Python is interpreted: source is compiled to bytecode (.pyc) which the CPython virtual machine executes line by line. There is no separate manual compile step like C or Java.' },
+  { id: 'pyqa3', topic: 'Core', level: 'easy', question: 'What is PEP 8?', answer: 'PEP 8 is the official style guide for Python code — indentation, naming, max line length, import ordering, spacing. It brings consistency so code is easier for others to read.' },
+  { id: 'pyqa4', topic: 'Core', level: 'easy', question: 'What are the built-in data types in Python?', answer: 'Numeric (int, float, complex, bool), sequences (str, list, tuple, bytes), sets (set, frozenset), and mappings (dict). NoneType represents the absence of a value.' },
+  { id: 'pyqa5', topic: 'Core', level: 'easy', question: 'Mutable vs immutable types?', answer: 'Mutable objects can change in place: list, dict, set. Immutable objects cannot: int, float, str, tuple, frozenset, bool. Only immutable (hashable) objects can be dict keys or set elements.' },
+  { id: 'pyqa6', topic: 'Core', level: 'easy', question: 'Difference between a list and a tuple?', answer: 'A list is mutable and written with []; a tuple is immutable and written with (). Tuples are slightly faster, take less memory, and can be used as dict keys. Use tuples for fixed/read-only data.' },
+  { id: 'pyqa7', topic: 'Core', level: 'easy', question: 'Difference between a list and a dictionary?', answer: 'A list stores an ordered sequence accessed by index (starts at 0). A dictionary stores key-value pairs accessed by hashable keys. Dict lookups are O(1) average; list search is O(n).' },
+  { id: 'pyqa8', topic: 'Core', level: 'easy', question: 'Difference between is and ==?', answer: '== compares values (equality). is compares identity (whether two names point to the same object in memory). Use is only for singletons like None: `if x is None`.' },
+  { id: 'pyqa9', topic: 'Core', level: 'easy', question: 'What is None in Python?', answer: 'None is the single object that represents "no value" (like null but an actual object). There is only one None instance, so always compare with `is None`, not `== None`.' },
+  { id: 'pyqa10', topic: 'Core', level: 'easy', question: 'What is slicing?', answer: 'Slicing extracts a subsequence: seq[start:stop:step]. Start defaults to 0, stop to len(seq), step to 1. Negative indices count from the end. It returns a new object.' },
+  { id: 'pyqa11', topic: 'Core', level: 'easy', question: 'Difference between split() and slicing?', answer: 'split() breaks a string into a list of substrings on a delimiter ("a b".split() -> ["a","b"]). Slicing returns a substring by position ("abc"[1:3] -> "bc").' },
+  { id: 'pyqa12', topic: 'Core', level: 'easy', question: 'How do you concatenate many strings efficiently?', answer: 'Use "".join(list_of_strings) — it is O(n). Using + in a loop rebuilds a new string each time (O(n^2)) because strings are immutable.' },
+  { id: 'pyqa13', topic: 'Core', level: 'easy', question: 'Why are strings immutable and what does it imply?', answer: 'A string cannot be changed after creation; any "edit" (upper, replace, slice) returns a NEW string. This makes strings hashable (usable as dict keys) and thread-safe.' },
+  { id: 'pyqa14', topic: 'Core', level: 'easy', question: 'What does the // operator do?', answer: '// is floor division — it returns the largest integer <= the true quotient. 10 // 4 == 2, and -10 // 4 == -3 (rounds toward negative infinity).' },
+  { id: 'pyqa15', topic: 'Core', level: 'medium', question: 'Are arguments passed by value or by reference?', answer: 'Python passes object references by value ("pass by assignment"). Mutating a mutable argument (list.append) affects the caller; rebinding the name or mutating an immutable (str, int) does not.' },
+  { id: 'pyqa16', topic: 'Core', level: 'medium', question: 'What is a namespace and the LEGB rule?', answer: 'A namespace maps names to objects (implemented as a dict). Name resolution follows LEGB: Local -> Enclosing -> Global -> Built-in.' },
+  { id: 'pyqa17', topic: 'Core', level: 'easy', question: 'Module vs package?', answer: 'A module is a single .py file with code you can import. A package is a directory of modules containing an __init__.py file. Both help organize and reuse code.' },
+  { id: 'pyqa18', topic: 'Core', level: 'easy', question: 'What is the pass statement?', answer: 'pass is a no-op placeholder used where syntax requires a statement but you have no code yet — empty functions, classes, or loop bodies (TODO stubs).' },
+  { id: 'pyqa19', topic: 'Core', level: 'medium', question: 'What are *args and **kwargs?', answer: '*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dict. They let functions/decorators accept any number of arguments.' },
+  { id: 'pyqa20', topic: 'Core', level: 'easy', question: 'What is a lambda expression?', answer: 'A lambda is a small anonymous function: `lambda a, b: a + b`. Useful as a short throwaway callback for map, filter, sorted(key=...).' },
+  { id: 'pyqa21', topic: 'Core', level: 'medium', question: 'How do you do functional programming in Python?', answer: 'Use map(), filter(), functools.reduce(), lambdas, comprehensions, and generators. Functions are first-class objects and can be passed around and returned.' },
+  { id: 'pyqa22', topic: 'Core', level: 'easy', question: 'What does enumerate() do?', answer: 'enumerate(iterable) yields (index, item) pairs, so you get the position without a manual counter: `for i, v in enumerate(items):`.' },
+  { id: 'pyqa23', topic: 'Core', level: 'easy', question: 'What does zip() do?', answer: 'zip() pairs elements from multiple iterables into tuples: zip([a,b],[1,2]) -> (a,1),(b,2). dict(zip(keys, values)) builds a dict. It stops at the shortest input.' },
+  { id: 'pyqa24', topic: 'Core', level: 'easy', question: 'What is a list comprehension?', answer: 'A concise way to build a list: [x**2 for x in range(5) if x % 2 == 0]. Faster and more readable than an explicit append loop.' },
+  { id: 'pyqa25', topic: 'Core', level: 'easy', question: 'What is a frozenset?', answer: 'A frozenset is an immutable, hashable set. Because it cannot change, it can be used as a dictionary key or an element of another set.' },
+  // --- Advanced ---
+  { id: 'pyqa26', topic: 'Advanced', level: 'medium', question: 'What is the GIL?', answer: 'The Global Interpreter Lock lets only one thread execute Python bytecode at a time in CPython. It simplifies memory management but limits CPU-bound multithreading — use multiprocessing or async I/O to scale.' },
+  { id: 'pyqa27', topic: 'Advanced', level: 'medium', question: 'How does memory management and garbage collection work?', answer: 'CPython stores objects in a private heap managed by the interpreter. Primary reclaim is reference counting; a cyclic garbage collector (module gc) handles reference cycles.' },
+  { id: 'pyqa28', topic: 'Advanced', level: 'medium', question: 'What is pickling?', answer: 'Pickling (module pickle) serializes a Python object hierarchy into a byte stream; unpickling reverses it. Used to persist state or send objects over a network. Never unpickle untrusted data.' },
+  { id: 'pyqa29', topic: 'Advanced', level: 'medium', question: 'What is a decorator and how do you preserve metadata?', answer: 'A decorator wraps a function to add behavior without changing its code, applied with @. Wrap the inner function with @functools.wraps(func) to preserve the original name and docstring.' },
+  { id: 'pyqa30', topic: 'Advanced', level: 'medium', question: 'How do you write a decorator that takes arguments?', answer: 'Nest three levels: outer(args) -> decorator(func) -> wrapper(*args, **kwargs). @repeat(3) calls outer with 3, which returns the real decorator. See drill py15.' },
+  { id: 'pyqa31', topic: 'Advanced', level: 'medium', question: 'Generator vs iterator, and what does yield do?', answer: 'An iterator implements __iter__ and __next__. A generator is a function that uses yield to produce values lazily, auto-creating those methods and saving state between calls — memory-efficient for large/streaming data.' },
+  { id: 'pyqa32', topic: 'Advanced', level: 'medium', question: 'Iterator vs iterable?', answer: 'An iterable has __iter__ and can be looped over (list, str). An iterator is the object returned by iter() that has __next__ and raises StopIteration when exhausted.' },
+  { id: 'pyqa33', topic: 'Advanced', level: 'medium', question: 'What is a closure?', answer: 'A closure is an inner function that remembers and accesses variables from its enclosing scope even after the outer function has returned. Basis for decorators and factory functions.' },
+  { id: 'pyqa34', topic: 'Advanced', level: 'medium', question: 'What is memoization / lru_cache?', answer: 'Caching results of expensive calls keyed by inputs. @functools.lru_cache(maxsize=None) does it automatically — it turns exponential recursion (Fibonacci) into linear time. See drill py13.' },
+  { id: 'pyqa35', topic: 'Advanced', level: 'medium', question: 'Shallow copy vs deep copy?', answer: 'copy.copy() makes a new outer object but shares nested references (changes to nested objects leak). copy.deepcopy() recursively copies everything, so the copy is fully independent.' },
+  { id: 'pyqa36', topic: 'Advanced', level: 'hard', question: 'What is a metaclass?', answer: 'A metaclass is the "class of a class" — it defines how classes behave, just as a class defines how instances behave. type is the default metaclass; subclass it to customize class creation.' },
+  { id: 'pyqa37', topic: 'Advanced', level: 'easy', question: 'What are dunder (__x__) methods?', answer: 'Double-underscore special methods that hook into language features: __init__ (construct), __str__/__repr__ (display), __len__, __eq__, __iter__/__next__. Python calls them implicitly.' },
+  { id: 'pyqa38', topic: 'Advanced', level: 'medium', question: 'How does exception handling work?', answer: 'try runs risky code; except catches specific exceptions; else runs if no error; finally always runs (cleanup). raise throws; subclass Exception for custom, domain-specific errors and pair with logging.' },
+  // --- OOP ---
+  { id: 'pyqa39', topic: 'OOP', level: 'medium', question: 'What are the four pillars of OOP?', answer: 'Encapsulation (bundle data + hide internals), Inheritance (child reuses/extends parent), Polymorphism (same interface, different behavior via overriding), Abstraction (expose essentials, hide details via ABCs).' },
+  { id: 'pyqa40', topic: 'OOP', level: 'easy', question: 'What are __init__ and self?', answer: '__init__ is the constructor, called automatically when an object is created, to initialize attributes. self refers to the current instance and is the first parameter of instance methods.' },
+  { id: 'pyqa41', topic: 'OOP', level: 'medium', question: 'Instance vs static vs class methods?', answer: 'Instance methods take self (act on the object). @classmethod takes cls (act on the class, e.g. alternate constructors). @staticmethod takes neither — a plain utility grouped in the class namespace.' },
+  // --- Data / Pandas / NumPy ---
+  { id: 'pyqa42', topic: 'Data', level: 'medium', question: 'What is NumPy broadcasting?', answer: 'Broadcasting lets NumPy operate on arrays of different shapes by virtually stretching the smaller one to match (e.g. (3,1) + (4,) -> (3,4)), avoiding explicit loops and copies.' },
+  { id: 'pyqa43', topic: 'Data', level: 'medium', question: 'Why is vectorization faster than Python loops?', answer: 'NumPy runs operations in optimized C over whole arrays instead of one element per interpreted loop iteration — often 5-50x faster for large numeric work. See drill/interview doc example.' },
+  { id: 'pyqa44', topic: 'Data', level: 'medium', question: 'How do you do custom aggregation with groupby().agg()?', answer: 'Pass a dict mapping columns to functions: df.groupby("Dept").agg({"Salary": ["mean","max"], "Bonus": lambda x: x.sum()/len(x)}). Mix built-ins and custom lambdas per column.' },
+  { id: 'pyqa45', topic: 'Data', level: 'medium', question: 'groupby().transform() vs agg()?', answer: 'agg() collapses each group to one row. transform() returns a Series aligned to the ORIGINAL rows, so you can add group-level features (z-score, % of group total) while keeping the DataFrame shape.' },
+  { id: 'pyqa46', topic: 'Data', level: 'easy', question: 'What does DataFrame.query() do?', answer: 'Filters rows with a string expression like SQL WHERE: df.query("Dept == \'IT\' and Salary > 85000"). Cleaner than long boolean masks; column names with spaces need backticks.' },
+  { id: 'pyqa47', topic: 'Data', level: 'easy', question: 'What does DataFrame.apply() do?', answer: 'Applies a function along an axis. df["Score"].apply(lambda x: "A" if x>=90 else "B") is column-wise; df.apply(fn, axis=1) works across each row when logic spans multiple columns.' },
+  { id: 'pyqa48', topic: 'Data', level: 'medium', question: 'What is .pipe() used for?', answer: 'Chains custom functions so each receives the DataFrame: df.pipe(boost, inc=5).pipe(add_status). Keeps ETL/preprocessing modular and readable versus deeply nested calls.' },
+  { id: 'pyqa49', topic: 'Data', level: 'medium', question: 'What is a MultiIndex, and stack()/unstack()?', answer: 'A MultiIndex gives hierarchical row labels (set_index(["Dept","Year"])). unstack() pivots an index level into columns; stack() does the reverse — reshaping without manual pivots or joins.' },
+  { id: 'pyqa50', topic: 'Data', level: 'easy', question: 'Seaborn vs Matplotlib?', answer: 'Matplotlib is the low-level base giving full control. Seaborn is built on top with high-level, good-looking statistical plots and less code. They are often used together.' },
+  { id: 'pyqa51', topic: 'Data', level: 'easy', question: 'Popular Python data-analysis libraries?', answer: 'NumPy (arrays/math), Pandas (DataFrames), Matplotlib & Seaborn (visualization), SciPy (scientific computing), scikit-learn (machine learning).' },
+  { id: 'pyqa52', topic: 'Data', level: 'medium', question: 'StandardScaler vs MinMaxScaler vs RobustScaler — when do you use each?', answer: 'StandardScaler centers to mean=0, std=1 (good default for most models). MinMaxScaler squashes to a fixed [0,1] range (good when you need a bounded interval, e.g. neural net inputs). RobustScaler uses median/IQR instead of mean/std, so it resists outliers better than the other two. Skipping scaling before distance-based models (KNN, SVM) lets large-scale features dominate the distance calculation.' },
+  { id: 'pyqa53', topic: 'Data', level: 'medium', question: 'Label Encoding vs One-Hot Encoding, and what is the "dummy variable trap"?', answer: 'LabelEncoder maps categories to integers (0,1,2...) — fine for ordinal data, but wrongly implies order for nominal data. One-Hot (pd.get_dummies) creates a binary column per category, avoiding false order but growing width. The dummy variable trap is including all N one-hot columns in a linear model — they are perfectly collinear (they always sum to 1), so drop one column (drop_first=True).' },
+  { id: 'pyqa54', topic: 'Data', level: 'easy', question: 'merge() vs concat() in pandas?', answer: 'merge() joins two DataFrames on a common key/column, like a SQL join. concat() simply stacks DataFrames along an axis (rows or columns) without needing a matching key. Use merge for relational joins, concat for appending/combining aligned data.' },
+  { id: 'pyqa55', topic: 'Data', level: 'easy', question: 'What does df.pivot_table() do, and how is it different from groupby()?', answer: 'pivot_table() reshapes data into a spreadsheet-style summary — rows/columns from two categorical fields, cell values aggregated (default mean) from a numeric field. groupby() is more general-purpose; pivot_table is really groupby + unstack + a default aggregation, convenient for cross-tab style summaries.' },
+  { id: 'pyqa56', topic: 'Advanced', level: 'medium', question: 'What is the mutable default argument trap in Python?', answer: 'def f(x=[]): the default list is created ONCE when the function is defined, not on each call — so mutations (x.append) persist across calls and silently accumulate. f() then f() again returns [1] then [1, 1]. Fix: use x=None as the default and create the list inside the function body.' },
+  { id: 'pyqa57', topic: 'Core', level: 'easy', question: 'Why do sets and dicts give faster membership checks than lists?', answer: 'Lists use linear search — "x in list" is O(n). Sets and dicts are hash tables, so "x in set" / "x in dict" is O(1) average case. For counting frequencies, use collections.Counter instead of manual dict bookkeeping — it is the idiomatic, faster choice.' },
+];
+
+// Curated from the BASWE "15 AI Engineering Projects" guide.
+// Guide's own rule: BUILD 2-3 deeply, don't do all of them. Each is scoped for
+// ~12-14 days; 1 week = MVP (phases 1-3), the polish phases make it portfolio-grade.
+// tier: 'Build' (do these first) | 'Stretch' (pick one more if time).
+export const PROJECTS = [
+  {
+    id: 'proj_rag',
+    num: 6,
+    title: 'RAG Pipeline with Hybrid Search',
+    tier: 'Build',
+    effort: '~2 wks (12-14 days) · 1 wk = MVP phases 1-3',
+    stack: 'Python, OpenAI embeddings, ChromaDB/Qdrant, BM25, FastAPI, Docker',
+    build: 'Ingest internal docs, index with dense vectors + BM25 keyword search, fuse with Reciprocal Rank Fusion, rerank, and generate grounded answers with verified inline citations.',
+    whyItLands: 'RAG is the single most requested skill in AI job descriptions. Hybrid retrieval + citation verification separates you from a LangChain quickstart.',
+    phases: [
+      '1. Ingestion + 3 chunking strategies + dedup (D1-3)',
+      '2. Hybrid retrieval: dense + BM25 + RRF + reranker (D3-6)',
+      '3. Grounded generation + citation verification (D6-9)',
+      '4. Eval framework: 50+ golden Q&A, faithfulness (D9-11)',
+      '5. FastAPI + dashboard (hybrid vs dense toggle) (D11-13)',
+      '6. Polish: demo + case study (D13-14)',
+    ],
+    talkingPoint: 'Explain why hybrid beats dense-only for technical docs, and show your chunking-strategy comparison numbers.',
+    proof: 'X% faithfulness & Y% citation accuracy on a 50-question eval suite',
+  },
+  {
+    id: 'proj_eval',
+    num: 1,
+    title: 'Model Regression Detection System',
+    tier: 'Build',
+    effort: '~12 days · 1 wk = MVP phases 1-3',
+    stack: 'Python, OpenAI, RAGAS/DeepEval, SQLite, Slack webhooks, GitHub Actions, Docker',
+    build: 'A CI pipeline that re-tests an LLM feature (email classifier) against a hand-labeled golden dataset on every prompt change, detects regressions with statistical thresholds, and alerts Slack before bad outputs ship.',
+    whyItLands: 'Every AI team ships prompt changes blind. Proving you think about what happens AFTER deployment is the mindset hiring managers want and almost no candidate shows.',
+    phases: [
+      '1. LLM feature + versioned prompts (Pydantic) (D1-2)',
+      '2. Hand-build golden dataset: 50-100 + edge cases (D2-4)',
+      '3. Eval engine: multi-dim scoring + diffing + significance (D4-7)',
+      '4. Slack alerts + HTML diff report + drift detection (D7-9)',
+      '5. Wire into CI: GitHub Action blocks merge on regression (D9-11)',
+      '6. Polish: Loom + write-up (D11-12)',
+    ],
+    talkingPoint: 'Lead with how you built the golden dataset by hand and grew it from failures — evaluation quality is bounded by data quality.',
+    proof: 'Catches prompt regressions in CI before they reach users',
+  },
+  {
+    id: 'proj_sql',
+    num: 8,
+    title: 'Text-to-SQL with Guardrails',
+    tier: 'Build',
+    effort: '~2 wks (12-14 days) · 1 wk = MVP phases 1-3',
+    stack: 'Python, GPT-4o/Claude, PostgreSQL/DuckDB, SQLAlchemy, instructor, FastAPI, Docker',
+    build: 'Translate plain-English questions to SQL against a real DB, block destructive ops with guardrails + a read-only sandbox, detect hallucinated queries via back-translation and multi-query agreement, and return results with a confidence score.',
+    whyItLands: 'Text-to-SQL is one of the highest-value enterprise LLM apps and notoriously hard. Guardrails + hallucination detection proves you can ship AI a compliance team would approve.',
+    phases: [
+      '1. Schema-aware prompt engine + ambiguity handling (D1-3)',
+      '2. SQL generation + guardrail middleware + read-only sandbox (D3-6)',
+      '3. Hallucination detection: back-translate, sanity, multi-query (D6-9)',
+      '4. Query interface + feedback loop (D9-11)',
+      '5. Eval suite: 50+ NL->SQL cases (D11-13)',
+      '6. Polish: demo, lead with safety (D13-14)',
+    ],
+    talkingPoint: 'Lead with safety — companies care more about not breaking things than raw accuracy percentages.',
+    proof: 'X% execution accuracy, 100% of destructive ops blocked',
+  },
+  {
+    id: 'proj_cache',
+    num: 7,
+    title: 'Semantic Caching Layer for LLM APIs',
+    tier: 'Stretch',
+    effort: '~2 wks (12-14 days)',
+    stack: 'Python, OpenAI embeddings, Redis + RedisVL/Qdrant, FastAPI, Prometheus, Grafana, Docker',
+    build: 'A drop-in proxy that embeds each prompt, serves cached responses for semantically similar requests above a similarity threshold, with TTL/eviction, adaptive thresholds, and a live cost-savings dashboard.',
+    whyItLands: 'Redundant LLM calls burn money and latency at every company at scale. A semantic cache shows you think about infrastructure efficiency — ROI managers grasp instantly.',
+    phases: [
+      '1. Cache index + similarity engine (D1-3)',
+      '2. Drop-in OpenAI-compatible proxy + streaming (D3-5)',
+      '3. Cache policies, TTL, eviction, threshold tuner (D5-8)',
+      '4. Monitoring + Grafana + near-miss analyzer (D8-10)',
+      '5. Containerize + 2,000-request load test (D10-12)',
+      '6. Polish: lead with the number (D12-14)',
+    ],
+    talkingPoint: 'Show the similarity-threshold tradeoff curve: hit rate vs. accuracy.',
+    proof: 'Reduced LLM cost by X% and P95 latency by Y% on a 2,000-request load test',
+  },
+  {
+    id: 'proj_cost',
+    num: 2,
+    title: 'LLM Cost Autopilot',
+    tier: 'Stretch',
+    effort: '~2 wks (13-14 days)',
+    stack: 'Python, OpenAI + Anthropic + Ollama, FastAPI, scikit-learn, SQLite, Streamlit/Grafana, Docker',
+    build: "A routing layer that scores each request's complexity and sends it to the cheapest capable model, with an async quality verifier that auto-escalates and feeds failures back to retrain the classifier.",
+    whyItLands: 'Companies bleed money on over-provisioned model calls. A cost optimizer signals you understand AI as a business problem — the junior-to-senior gap.',
+    phases: [
+      '1. Unified model interface + registry (D1-3)',
+      '2. Complexity classifier: 3 tiers, 200+ labels (D3-6)',
+      '3. Async quality verification + auto-escalation flywheel (D6-9)',
+      '4. Logging + cost dashboard with savings % (D9-11)',
+      '5. Expose as API + config endpoints (D11-13)',
+      '6. Polish: load test + case study (D13-14)',
+    ],
+    talkingPoint: "Lead with the cost reduction %: 'reduced API costs by X% at Y% quality parity.'",
+    proof: 'Routed to cheaper models, saving ~X% vs all-GPT-4o',
+  },
+  {
+    id: 'proj_agent',
+    num: 15,
+    title: 'Agent Orchestration System',
+    tier: 'Stretch',
+    effort: '~2 wks (13-14 days) · hardest — capstone',
+    stack: 'Python, LangGraph, OpenAI + Anthropic, PostgreSQL + ChromaDB, Redis + Celery, Docker',
+    build: 'A supervisor agent that decomposes tasks, delegates to specialist tool-using agents, keeps short-term + semantic long-term memory, and escalates to a human on low confidence — with full execution tracing.',
+    whyItLands: 'Agents are the frontier and most candidate projects are single-agent toys. Multi-agent + memory + human-in-the-loop proves you can architect autonomous systems companies are hiring for now.',
+    phases: [
+      '1. Agent hierarchy + task decomposition + tool registry (D1-4)',
+      '2. Memory: Redis working + ChromaDB semantic (D4-7)',
+      '3. Human-in-the-loop escalation + approval levels (D7-10)',
+      '4. Observability: trace explorer + replay (D10-12)',
+      '5. End-to-end demo scenario + tests (D12-13)',
+      '6. Polish: architecture diagram + narrative (D13-14)',
+    ],
+    talkingPoint: 'Frame it as production infrastructure for autonomous workflows, not a demo — lead with the agent-hierarchy diagram.',
+    proof: 'Multi-agent system with tool use, persistent memory, and HITL escalation',
+  },
+];
