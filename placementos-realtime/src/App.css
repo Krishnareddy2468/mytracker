@@ -778,9 +778,16 @@
 
 .pick-card.done,
 .bank-item.done,
-.pattern-card.done {
+.pattern-card.done,
+.roadmap-card.done,
+.playbook-card.done {
   border-color: rgba(16, 185, 129, 0.4);
   background: rgba(16, 185, 129, 0.05);
+}
+
+.roadmap-card .list-meta-row .check,
+.playbook-card .list-meta-row .check {
+  flex-shrink: 0;
 }
 
 .pick-top,

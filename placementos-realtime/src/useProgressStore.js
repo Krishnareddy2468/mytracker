@@ -30,12 +30,6 @@ function getTodayISO() {
   return formatLocalISODate(new Date());
 }
 
-function getTomorrowISO() {
-  const tomorrow = startOfLocalDay(new Date());
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  return formatLocalISODate(tomorrow);
-}
-
 function defaultState() {
   return {
     startDate: getTodayISO(),
